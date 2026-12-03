@@ -634,6 +634,10 @@ button {
   animation: toast 1.8s ease forwards;
 }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+/* "Có gì mới" (once per version): 3 short lines over the kid's picture in the middle of the menu: no button there
+   (at the top it covered the language / sound / vibration buttons) */
+.toast.whats-new { top: 25%; white-space: pre-line; text-align: center; border-radius: 16px; width: max-content; max-width: calc(100% - 32px); font-size: 13px; line-height: 1.45; padding: 10px 16px; }
+.toast.whats-new::first-line { font-size: 15px; }
 
 /* ---- level select grid: wear your bad luck openly */
 .select-summary {

@@ -3,6 +3,13 @@
 Game mobile hài hước kiểu "tưởng dễ mà không dễ". Màn hình dọc, mỗi màn 10–20 giây, thua là chơi lại ngay.
 Hai ngôn ngữ: Tiếng Việt / English (đổi ở menu).
 
+**Phiên bản hiện tại: 1.2.0** (56 màn), xem [CHANGELOG.md](CHANGELOG.md). Số phiên bản lấy từ `package.json` và hiện ở cuối menu. Người chơi cũ thấy toast "Có gì mới" một lần sau mỗi bản cập nhật ([src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
+Khi phát hành bản mới:
+1. Đổi `version` bằng `npm version X.Y.Z --no-git-tag-version` (cập nhật cả `package-lock.json`).
+2. Thêm một mục mới ở đầu `CHANGELOG.md` và đầu `RELEASE_NOTES`.
+
+`tests/whats-new.test.ts` báo lỗi nếu 4 chỗ này lệch phiên bản.
+
 Công nghệ: **Vite + TypeScript**, Canvas 2D kết hợp lớp DOM. Không dùng engine, không có file ảnh/âm thanh:
 nhân vật được vẽ bằng code, âm thanh tổng hợp bằng WebAudio. Bản build khoảng 25 KB (gzip).
 

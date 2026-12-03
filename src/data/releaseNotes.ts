@@ -1,0 +1,40 @@
+/**
+ * Release notes shown ONCE in game ("Có gì mới", a small toast at the top of the menu) to players who played an
+ * earlier version. Newest first. Keep each line short (one phone line, ≤ 46 characters): it must never cover the menu.
+ * The full changelog for humans is CHANGELOG.md at the repo root.
+ */
+import type { Lang } from '../i18n';
+
+export interface ReleaseNote {
+  version: string;
+  date: string;
+  /** a title + 2 short lines */
+  text: Record<Lang, [string, string, string]>;
+}
+
+export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  {
+    version: '1.2.0',
+    date: '2026-12-03',
+    text: {
+      vi: [
+        '🆕 v1.2 · 4 màn mới để thua tiếp!',
+        '🧋 Ví rỗng · 🚦 Đèn đổi ý · 🔐 OTP · ⚽ Bù giờ',
+        '🛠️ Hướng dẫn đọc kịp, nút to hơn cho ngón cái',
+      ],
+      en: [
+        '🆕 v1.2 · 4 new ways to lose!',
+        '🧋 Wallet · 🚦 Fickle light · 🔐 OTP · ⚽ Stoppage',
+        '🛠️ Instructions you can read, bigger buttons',
+      ],
+    },
+  },
+  {
+    version: '1.0.0',
+    date: '2026-12-03',
+    text: {
+      vi: ['🎉 v1.0 · Chính thức ra mắt!', '52 màn, 5 boss, hàng trăm câu bào chữa', 'Thua có văn hóa, thua có danh hiệu'],
+      en: ['🎉 v1.0 · Officially out!', '52 levels, 5 bosses, hundreds of excuses', 'Lose with style, lose with a title'],
+    },
+  },
+];

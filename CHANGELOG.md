@@ -1,0 +1,35 @@
+# Nhật ký cập nhật: Bình Tĩnh Nào, Cậu Bé!
+
+Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
+
+## [1.2.0] - 2026-12-03 · "Thua tiếp, nhưng ở chỗ mới"
+
+### 🆕 4 màn mới (53–56)
+- **🧋 Ví Rỗng Nút Thanh Toán.** Shop tick sẵn đủ thứ phí, gỡ xong rồi nó còn "tốt bụng" thêm lại giùm bạn. Nhìn dòng TỔNG, đừng nhìn nút xanh.
+- **🚦 Đèn Giao Thông Đổi Ý.** Cột đèn có tâm trạng: nháy xanh trêu bạn khi còn đang đếm ngược. Không có người đi bộ 🚶 thì chưa phải xanh.
+- **🔐 Gõ Mã Xác Thực.** Tin khuyến mãi lúc nào cũng tới đúng lúc bạn đang gõ OTP, và còn giống mã thật tới 3 số.
+- **⚽ Phút Bù Giờ Căng Não.** Khán đài hô "SÚT ĐI!!" hơi sớm, thanh lực khoe "MAX 🔥" hơi lố. Chỉ vùng xanh là nói thật.
+
+### 🛠️ Sửa lỗi & tinh chỉnh (từ sau v1.0.0)
+- **Câu hướng dẫn đầu màn đọc kịp rồi.** Hiện 2–3,2 s tùy độ dài câu, có "👆 Chạm để bắt đầu" cho ai đã thuộc bài. "Thử lại ngay" vẫn nhanh như cũ.
+- **Boss 38 / 51 / 52:** banner "PHA 1" hết bị thẻ hướng dẫn đè. Thẻ hướng dẫn cũng biến nhanh hơn khi màn bắt đầu.
+- **Nút to hơn cho ngón cái trên máy màn nhỏ.** "⚔️ NHẬN KÈO NGAY" không còn nằm sát nút "Đóng" (trước đây cách nhau 7 px, giờ 12 px). Thẻ thắng hiện đủ hàng chia sẻ mà không phải cuộn.
+- **Tin nhắn thách đấu** hết bị "Cậu Bé!." (thừa dấu chấm).
+- **Nút "Cài vào màn hình chính"** không còn bị ẩn mãi khi đồng hồ máy chỉnh lùi.
+
+### Kỹ thuật
+- Màn mới: `src/levels/53-sneaky-cart`, `54-light-change`, `55-otp-code`, `56-stoppage-shot`.
+- Câu bào chữa: họ tag mới `cart`, `light`, `otp`, `kick`. Tag "bị lừa": `cart.cancel`, `light.fake`, `otp.spam`, `otp.paste`.
+- `src/core/introTiming.ts`: thời gian hiện hướng dẫn; `src/systems/WhatsNew.ts` + `src/data/releaseNotes.ts`: "Có gì mới".
+- Kiểm tra trước khi phát hành: typecheck 0 lỗi, toàn bộ test đạt, build không cảnh báo. 4 màn mới quét trên Chrome ở 320×568, 360×640, 390×844.
+
+## [1.0.0] - 2026-12-03 · "Chính thức được thua"
+
+### 🎉 Ra mắt
+- **52 màn** gây ức chế có tâm, trong đó **5 boss nhiều pha**: Bài Kiểm Tra Tổng Hợp, Cốc Nghịch Lý, Đêm Chung Kết, Bác Bảo Vệ Gác Cổng, Ảo Thuật Gia Lắm Chiêu.
+- **Hàng trăm câu bào chữa** theo đúng kiểu thua, cùng **8 danh hiệu "Báo Thủ"** từ Tập Sự Cà Nhắc tới Huyền Thoại.
+- **Thử Thách Mỗi Ngày** có chuỗi ngày, **Thách Đấu Bạn Bè** bằng link ("Vượt Mặt Báo Thủ" hay "Cùng một hội Báo Thủ"), và **lời chào khi quay lại** sau mấy ngày vắng mặt.
+- **Chơi như app:** cài ra màn hình chính, màn dọc, chơi offline, một tay.
+
+### Kỹ thuật
+- Quét toàn bộ trước phát hành: 52 màn × 4 cỡ màn trên Chrome. Đã thử dữ liệu lưu trữ hỏng, `localStorage` bị chặn, link thách đấu hỏng / giả mạo, app xuống nền khi đang giữ, âm thanh (mở khóa, tắt tiếng, xuống nền) và PWA (manifest, icon, service worker).

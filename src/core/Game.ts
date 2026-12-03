@@ -74,6 +74,7 @@ import { buildReportCard, toast } from '../ui/ReportCard';
 import { Install } from './Install';
 import { PlayMetrics } from '../systems/PlayMetrics';
 import { canSkipIntro, introSeconds } from './introTiming';
+import { decideWhatsNew, rememberIfNewPlayer, WhatsNewStore } from '../systems/WhatsNew';
 
 /** Sub-phases inside the `playing` state. */
 type Phase = 'intro' | 'live' | 'ending';
@@ -166,6 +167,7 @@ export class Game {
   /** the welcome card shows at most once per session */
   private welcomed = false;
   private welcomeStore = new WelcomeStore();
+  private whatsNew = new WhatsNewStore();
   /** on-device debug overlay (?debug or the switch in the hidden stats panel) */
   private debugOverlay: DebugOverlay | null = null;
   private pity = 0;
@@ -378,6 +380,8 @@ export class Game {
           this.subBack = 'menu';
           this.showTitle();
           this.flushRewards();
+          // "Có gì mới" after an update: a little later, so a WelcomeBack / challenge card opened at boot goes first
+          this.later(700, () => this.maybeWhatsNew());
         }),
         exit: () => this.title.hide(),
       },
@@ -481,6 +485,8 @@ export class Game {
     // Dev shortcuts: ?all unlocks every level, ?level=2 jumps straight into level 2, ?fx=off disables effects.
     // the hash may carry a challenge too (#c=…): some chat apps strip query strings from previews
     const params = bootParams(location.search, location.hash);
+    // a brand-new player (about to play the warm-up): nothing is "new" to them, remember this version now
+    rememberIfNewPlayer(this.whatsNew, this.progress.data.onboarded, __APP_VERSION__);
     if (params.has('all')) this.progress.unlockAll(levelRegistry.count);
     const route = bootRoute(params, { onboarded: this.progress.data.onboarded, levelCount: levelRegistry.count });
     if (route.kind === 'level') this.fsm.go('playing', { index: route.index });
@@ -1132,6 +1138,15 @@ export class Game {
    * quiet menu. The big button = today's Daily Troll Challenge if not done, else the unfinished level, else
    * the level select. `?away=72` (dev) pretends 72 h away and ignores the "recently shown" guard.
    */
+  /** once per version, for players who played an older one: a 3-line toast at the top (never over the buttons) */
+  private maybeWhatsNew() {
+    // a card is up: try again next time the menu opens (nothing is marked as seen)
+    if (this.fsm.state !== 'menu' || this.challengeCard.open || this.dailyCard.open || this.welcomeCard.open) return;
+    const d = decideWhatsNew({ current: __APP_VERSION__, seen: this.whatsNew.seen, onboarded: this.progress.data.onboarded });
+    if (d.markSeen) this.whatsNew.markSeen(__APP_VERSION__);
+    if (d.show && d.note) toast(this.uiLayer, d.note.text[getLang()].join('\n'), 5200, 'whats-new');
+  }
+
   private maybeWelcome(awayMs: number | null, nowMs = Date.now(), dev = false) {
     if (this.fsm.state !== 'menu' || this.challengeCard.open || this.dailyCard.open || this.welcomeCard.open) return;
     const d = evaluateWelcome({

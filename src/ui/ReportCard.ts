@@ -12,8 +12,8 @@ import { copyFlow, shareImageFlow, shareTextFlow } from './ShareSheet';
 import { renderReportImage } from './shareImage';
 
 /** Short message at the top of the screen; several at once stack downwards. */
-export function toast(layer: HTMLElement, msg: string, ms = 1800) {
-  const t = el('div', 'toast', msg);
+export function toast(layer: HTMLElement, msg: string, ms = 1800, cls = '') {
+  const t = el('div', cls ? `toast ${cls}` : 'toast', msg);
   const stacked = layer.querySelectorAll('.toast').length;
   // a "new title" banner sits at the top: toasts line up BELOW it instead of hiding under it
   const banner = layer.querySelector<HTMLElement>('.title-banner');
