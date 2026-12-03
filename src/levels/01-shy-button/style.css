@@ -1,0 +1,62 @@
+.l1-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150px;
+  height: 60px;
+  border-radius: 20px;
+  background: var(--red);
+  border: 3px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  color: #fff;
+  font: 800 24px/1 var(--font);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 6px;
+  will-change: transform;
+  transition: background 0.2s, box-shadow 0.1s;
+}
+.l1-btn span { pointer-events: none; display: inline-block; } /* inline-block: the "scared" shake animates transform, which an inline box ignores */
+.l1-eyes {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+.l1-eyes i {
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+.l1-eyes b { width: 9px; height: 9px; background: var(--ink); border-radius: 50%; }
+.l1-btn.scared { background: #ff8080; }
+.l1-btn.scared span { animation: l1-shake 0.08s linear infinite; }
+.l1-btn.scared .l1-eyes i { transform: scale(1.35); }
+.l1-btn.shy { background: #ff8fb1; }
+.l1-btn.shy .l1-eyes i { transform: scaleY(0.75); }
+.l1-btn.pressed {
+  background: var(--teal);
+  box-shadow: 0 1px 0 var(--ink);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+@keyframes l1-shake {
+  0% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  100% { transform: translate(-2px, 1px); }
+}
+
+/* moves every frame via transform: keep it on its own compositor layer */
+.l1-btn { will-change: transform; }

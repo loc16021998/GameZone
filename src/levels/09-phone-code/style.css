@@ -1,0 +1,32 @@
+.l9-pad {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 10px;
+}
+.l9-key {
+  height: var(--key, 52px);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  justify-self: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  font: 800 24px/1 var(--font);
+  border: 2px solid rgba(45, 34, 53, 0.4);
+}
+.l9-key:active { background: var(--yellow); }
+.l9-key.zero { grid-column: 2; }
+.l9-pad.bump .l9-key { animation: l9-roll 0.22s ease-out; }
+@keyframes l9-roll { from { transform: translateY(-10px) scale(0.85); opacity: 0.4; } }
+.l9-pad.dim .l9-key { filter: brightness(0.6); }
+.l9-badge {
+  grid-column: 1 / -1;
+  text-align: center;
+  font: 800 13px/1 var(--font);
+  color: #fff;
+  opacity: 0.85;
+}
+.l9-badge.pulse { animation: pulse 0.5s ease-in-out infinite; color: var(--yellow); }

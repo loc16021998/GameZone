@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffcf5c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bình Tĩnh!" />
+    <meta name="application-name" content="Bình Tĩnh!" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Game hài tưởng dễ mà không dễ: 40 màn chơi ngắn, lời bào chữa lầy lội." />
+    <meta name="color-scheme" content="light" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- NON-blocking web font: a slow / blocked font server (3G, in-app browsers, first visit before the service
+         worker caches it) must never keep the game white. media=print loads it without blocking render or the
+         game script; onload switches it on; text shows in the system rounded font until then (display=swap). -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" /></noscript>
+    <title>Bình Tĩnh Nào, Cậu Bé!</title>
+  </head>
+  <body>
+    <!-- #app = safe area (notch / home bar excluded); #stage = scaled 360×H game surface -->
+    <div id="app">
+      <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="world-layer" class="layer"></div>
+        <div id="ui-layer" class="layer"></div>
+      </div>
+    </div>
+    <div id="rotate">📱↻<br /><span lang="vi">Xoay dọc điện thoại nhé!</span><br /><span lang="en">Please turn your phone upright!</span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

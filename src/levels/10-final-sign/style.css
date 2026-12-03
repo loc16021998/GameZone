@@ -1,0 +1,31 @@
+.l10-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a8a, var(--red) 60%, #c43b3b);
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  color: #fff;
+  font: 800 24px/1 var(--font);
+  -webkit-text-stroke: 1px var(--ink);
+  will-change: transform;
+}
+.l10-btn.held { box-shadow: 0 2px 0 var(--ink); filter: brightness(1.1); }
+.level-root > .l10-fake {
+  display: none;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 74px;
+  text-align: center;
+  font: 800 40px/1.05 var(--font);
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 0 4px 0 var(--ink);
+  pointer-events: none;
+}
+.l10-fake.on { display: block; animation: l10-blink 0.18s steps(2) infinite; }
+@keyframes l10-blink { 50% { opacity: 0.55; transform: scale(1.04) rotate(-2deg); } }

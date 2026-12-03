@@ -1,0 +1,1467 @@
+:root {
+  --font: 'Baloo 2', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --ink: #2d2235;
+  --cream: #fff4e0;
+  --yellow: #ffcf5c;
+  --red: #ff5d5d;
+  --teal: #3cc6b3;
+  --purple: #7b5cff;
+  --blue: #5cb8ff;
+}
+
+* { box-sizing: border-box; }
+
+/* ------------------------------------------------------------------ mobile-safe page */
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: fixed; /* iOS: stops rubber-band scrolling of the whole page */
+  inset: 0;
+  background: #2b2140;
+  touch-action: none; /* no browser panning / pinch-zoom: every gesture belongs to the game */
+  overscroll-behavior: none; /* no pull-to-refresh */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+/* Safe area = screen minus notch / status bar / home indicator. */
+#app {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+  touch-action: none;
+}
+#stage > canvas { position: absolute; inset: 0; display: block; }
+
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+#world-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.level-root { position: absolute; inset: 0; }
+.level-root > *, .hud, .screen, .overlay { pointer-events: auto; }
+
+/* Landscape phones: ask to rotate. */
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: #2b2140;
+  color: #fff;
+  font: 800 22px/1.4 var(--font);
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #rotate { display: flex; }
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.hidden { display: none !important; }
+
+/* ------------------------------------------------------------------ HUD */
+.hud {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  pointer-events: none;
+}
+.hud-x {
+  pointer-events: auto;
+  width: 36px; height: 36px;
+  border-radius: 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  font-weight: 800;
+  font-size: 16px;
+  flex: none;
+}
+.hud-mid { flex: 1; min-width: 0; }
+.hud-title {
+  font-weight: 800;
+  font-size: 14px;
+  /* 1.45, not 1.1: overflow is hidden, and Vietnamese stacked marks (ỗ, ấ, ổ…) rise ~4 px above a tight line */
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+}
+.hud-bar {
+  height: 10px;
+  margin-top: 3px;
+  border-radius: 6px;
+  background: rgba(45, 34, 53, 0.15);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+.hud-bar i { display: block; height: 100%; background: var(--teal); transform-origin: 0 50%; }
+.hud-bar i.low { background: var(--red); }
+
+.banner {
+  position: absolute;
+  left: 20px; right: 20px; top: 38%;
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.15;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 6px 0 var(--ink);
+  pointer-events: none;
+  opacity: 0;
+}
+.banner.in { animation: banner-in 0.22s ease-out forwards; }
+.banner.quick { font-size: 18px; top: 64px; padding: 8px 12px; }
+.banner.out { animation: banner-out 0.5s ease-in forwards; }
+@keyframes banner-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes banner-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-20px); } }
+
+.near-banner {
+  position: absolute;
+  left: 0; right: 0; top: 22%;
+  text-align: center;
+  font-weight: 800;
+  font-size: 56px;
+  color: var(--red);
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 0 5px 0 var(--ink);
+  pointer-events: none;
+}
+.near-banner.show { animation: near 1.3s ease-out forwards; }
+@keyframes near {
+  0% { transform: scale(2.4) rotate(-8deg); opacity: 0; }
+  15% { transform: scale(1) rotate(-4deg); opacity: 1; }
+  80% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1.1) rotate(3deg); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ shared buttons */
+.btn-primary, .btn-retry {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.btn-primary:active, .btn-retry:active, .btn-secondary:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
+.btn-retry { animation: pulse 0.9s ease-in-out infinite; background: var(--red); color: #fff; -webkit-text-stroke: 1px var(--ink); }
+.btn-retry.win { background: var(--teal); }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+.btn-secondary {
+  display: block;
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  font-weight: 800;
+  font-size: 19px;
+}
+.btn-link { font-weight: 800; font-size: 16px; color: #fff; padding: 8px 16px; opacity: 0.9; }
+.btn-back { font-weight: 800; font-size: 16px; padding: 6px 12px; border-radius: 12px; border: 3px solid var(--ink); background: #fff; }
+.icon-btn { font-size: 22px; width: 42px; height: 38px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
+
+/* ------------------------------------------------------------------ screens: menu + level select */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 14px;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.topbar h2 { margin: 0; font-size: 24px; }
+.lang { display: flex; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
+.lang button:first-child { border-radius: 9px 0 0 9px; }
+.lang button:last-child { border-radius: 0 9px 9px 0; }
+.lang button { padding: 4px 12px; font-weight: 800; font-size: 15px; }
+.lang button.on { background: var(--ink); color: #fff; }
+.title header { text-align: center; margin-top: 6px; }
+.title h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 0 4px 0 var(--ink);
+}
+.tagline { margin: 6px 0 0; font-weight: 700; font-size: 16px; }
+/* active "Báo Thủ" title: small, never a big target in the play zone */
+.title-chip { margin-top: 8px; padding: 4px 12px; border-radius: 999px; border: 2px solid currentColor; background: rgba(255,255,255,0.6); font: inherit; font-size: 13px; font-weight: 800; color: inherit; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title .spacer { flex: 1; }
+.title .actions { display: flex; flex-direction: column; gap: 12px; }
+.install { margin: 10px 0 0; font-size: 12px; text-align: center; opacity: 0.6; }
+
+.levels { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; overflow-y: auto; }
+.lv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.lv:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.lv .num {
+  flex: none;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+}
+.lv.cleared .num { background: var(--teal); color: #fff; }
+.lv.locked { opacity: 0.5; box-shadow: none; }
+.lv.locked .num { background: #ddd; }
+.lv .txt { display: flex; flex-direction: column; min-width: 0; }
+.lv b { font-size: 17px; line-height: 1.1; }
+.lv small { font-size: 12px; opacity: 0.7; }
+
+/* ------------------------------------------------------------------ overlays: excuse + win */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(43, 33, 64, 0.6);
+  animation: fade 0.12s ease-out;
+}
+@keyframes fade { from { opacity: 0; } }
+.card {
+  width: 100%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 var(--ink);
+  padding: 14px 18px 12px;
+  text-align: center;
+  animation: pop 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes pop { from { transform: scale(0.6) rotate(-3deg); opacity: 0; } }
+.card .kicker {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.card h2 { margin: 4px 0 0; font-size: 34px; line-height: 1; }
+.card.fail h2 { color: var(--red); }
+.card.near h2 { font-size: 40px; }
+.card.win h2 { color: var(--teal); }
+.boy-face { display: block; margin: 2px auto 0; }
+.card blockquote { margin: 2px 0 8px; }
+.card blockquote p { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.2; }
+.card .hint {
+  background: #fff6d6;
+  border: 2px dashed #e0b23a;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 15px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.card .badge { font-weight: 800; color: #c98a00; }
+.card .meta { font-size: 14px; opacity: 0.65; }
+
+/* ================================================================== Phase 2 */
+
+/* ---- TrollUILayer: hit-slop guarantee (must be >= MAX_DODGE in TrollUILayer.ts) */
+[data-troll] { position: relative; }
+/* hit-slop ONLY for elements that can actually move away; a slop on static buttons would steal
+   taps from neighbours (e.g. Retry's slop covering the 'Levels' link on short screens) */
+[data-troll~="dodge"]::before { content: ''; position: absolute; inset: -14px; }
+/* sarcastic bubble; pointer-events none so it can never block anything */
+[data-troll][data-sass]::after {
+  content: attr(data-sass);
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 8px);
+  white-space: nowrap;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font: 800 13px/1.3 var(--font);
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+  z-index: 5;
+  animation: sass-pop 0.18s ease-out;
+}
+.hud-x[data-sass]::after { left: 0; transform: translate(0, 8px); }
+@keyframes sass-pop { from { opacity: 0; transform: translate(-50%, 0) scale(0.6); } }
+
+/* ---- Near-miss moment */
+.near-banner.clutch { color: var(--teal); }
+#stage.jolt { animation: jolt 0.28s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes jolt {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-7px, 4px) rotate(-0.6deg); }
+  45% { transform: translate(6px, -3px) rotate(0.5deg); }
+  70% { transform: translate(-3px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+.dazed {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: dazed-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.dazed canvas { background: #fff; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 6px 0 var(--ink); }
+.dazed-bubble {
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 20px;
+}
+@keyframes dazed-in { from { transform: translate(-50%, 60px) scale(0.5); opacity: 0; } }
+
+/* ---- rating chips (overlay + dex) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  background: #f4f0ff;
+}
+.chip b { letter-spacing: 1px; font-size: 11px; }
+.chip.frust { background: #ffe9e6; }
+.chip.frust.r3 { background: #ffcfc7; }
+.chip.silly.r3 { background: #e3dcff; }
+.dex-new {
+  margin: 0 auto 8px;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-weight: 800;
+  font-size: 13px;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+/* ---- title: second row of buttons */
+.title .row { display: flex; gap: 10px; }
+.title .row .btn-secondary { font-size: 16px; padding: 9px 8px; }
+
+/* ---- ExcuseDex screen */
+.scrollable { touch-action: pan-y; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.dex-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.dex-pct { font-size: 34px; font-weight: 800; color: var(--purple); line-height: 1; }
+.dex-sum-txt { flex: 1; }
+.dex-sum-txt b { font-size: 14px; }
+.dex-bar { height: 12px; margin-top: 4px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #eee; }
+.dex-bar i { display: block; height: 100%; background: var(--purple); }
+.dex-list { flex: 1; min-height: 0; padding-bottom: 12px; }
+.dex-list h3 { margin: 12px 0 6px; font-size: 16px; }
+.dex-item {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.dex-item p { margin: 0 0 4px; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.dex-item .chips { justify-content: flex-start; margin: 0; }
+.dex-item .times { font-size: 12px; opacity: 0.6; align-self: center; }
+.dex-item.locked { background: rgba(255, 255, 255, 0.55); border-style: dashed; }
+.dex-item.locked p { letter-spacing: 4px; opacity: 0.5; }
+.dex-item.locked small { font-size: 12px; opacity: 0.7; }
+
+/* ================================================================== Phase 3 */
+
+/* quick mute on the HUD (never trolled) */
+.hud-sound {
+  pointer-events: auto;
+  width: 36px; height: 36px;
+  flex: none;
+  border-radius: 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  font-size: 16px;
+}
+.row-icons { display: flex; gap: 8px; }
+.icon-btn.off { opacity: 0.45; }
+
+/* lists that scroll by touch: buttons inside must allow vertical panning */
+.levels.scrollable { flex: 1; min-height: 0; padding-bottom: 8px; }
+.scrollable button { touch-action: pan-y; }
+
+/* scene transitions (ui/Transition.ts + core/TransitionController.ts): purely visual, NEVER take a touch.
+   Base state is invisible (opacity 0); the Web Animations API animates transform / opacity only. */
+.scr-tr {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none !important;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: strict;
+  background: var(--ink);
+}
+.scr-tr.on { visibility: visible; will-change: transform, opacity; }
+.scr-tr * { pointer-events: none !important; }
+.scr-tr-label {
+  padding: 8px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scr-tr-label[hidden] { display: none; }
+.scr-tr.k-instant_retry { background: var(--ink); }
+.scr-tr.k-enter_level { background: var(--yellow); }
+.scr-tr.k-enter_level.v-hook { background: #8fe3d6; }
+.scr-tr.k-enter_level.v-daily { background: linear-gradient(160deg, #ffcf5a, #ff9f43); }
+.scr-tr.k-enter_level.v-challenge { background: #b9a7ff; }
+.scr-tr.k-enter_level.v-bonus { background: #ffd1e8; }
+.scr-tr.k-enter_level.v-boss, .scr-tr.k-enter_level.v-finale { background: radial-gradient(circle at 50% 45%, #5a1f2b, var(--ink) 70%); }
+.scr-tr.v-boss .scr-tr-label, .scr-tr.v-finale .scr-tr-label { background: #ff5a5f; color: #fff; }
+.scr-tr.k-near_miss_shock { background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0) 45%, rgba(255, 70, 70, 0.75) 100%); }
+.scr-tr.k-level_clear { background: radial-gradient(circle at 50% 45%, #fffbe6 0%, #ffe066 45%, #ffb703 100%); }
+.scr-tr.k-level_clear .scr-tr-label { background: var(--ink); color: var(--yellow); }
+
+/* ?touch debug overlay */
+.touch-debug {
+  position: fixed;
+  left: 4px; bottom: 4px;
+  z-index: 99;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #7cff9a;
+  font: 600 11px/1.2 ui-monospace, monospace;
+  pointer-events: none;
+}
+.touch-debug.bad { color: #ff7c7c; }
+.touch-dot {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 98;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 3px solid #7cff9a;
+  color: #fff;
+  font: 700 12px/38px ui-monospace, monospace;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ================================================================== Phase 4 */
+
+/* ---- report card ("pha xử lý đi vào lòng đất") */
+.win-ribbon {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--teal);
+  border: 3px solid var(--ink);
+  color: #fff;
+  -webkit-text-stroke: 0;
+  animation: pop 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.win-ribbon b { font-size: 22px; }
+.win-ribbon span { font-size: 13px; font-weight: 800; color: var(--yellow); }
+.card.report { padding: 10px 14px 12px; }
+.card.report h2 { font-size: 22px; color: var(--red); line-height: 1.05; margin-top: 4px; }
+.report-level { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 4px 0 8px; font-weight: 800; font-size: 15px; }
+.report-level em {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 7px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  transform: rotate(-6deg);
+}
+.report-level em.ok { color: var(--teal); }
+.report-level em.no { color: var(--red); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding: 4px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fffaf0;
+  text-align: left;
+}
+.stat .ic { grid-row: span 2; font-size: 16px; margin-right: 4px; }
+.stat b { font-size: 20px; line-height: 1; }
+.stat small { font-size: 10px; opacity: 0.65; font-weight: 700; }
+.painful { background: #f4f0ff; border-radius: 12px; padding: 6px 10px; margin-bottom: 8px; }
+.painful small { display: block; font-size: 10px; font-weight: 800; opacity: 0.6; letter-spacing: 0.5px; text-transform: uppercase; }
+.painful p { margin: 2px 0 4px; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.painful .chips { margin: 0; }
+.nho-row { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
+.nho { display: flex; gap: 4px; }
+.nho i { width: 34px; height: 10px; border-radius: 5px; border: 2px solid var(--ink); background: rgba(45, 34, 53, 0.1); }
+.nho.mini { gap: 3px; margin-top: 4px; }
+.nho.mini i { width: 18px; height: 7px; border-width: 1.5px; }
+.nho.n0 i.on, .nho0 .nho i.on { background: #3cc6b3; }
+.nho.n1 i.on, .nho1 .nho i.on { background: #9bd35a; }
+.nho.n2 i.on, .nho2 .nho i.on { background: #ffcf5c; }
+.nho.n3 i.on, .nho3 .nho i.on { background: #ff9f43; }
+.nho.n4 i.on, .nho4 .nho i.on { background: #ff5d5d; }
+.share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-share {
+  padding: 8px 6px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 4px 0 var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+.btn-share:first-child { background: var(--yellow); }
+.btn-share:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toast 1.8s ease forwards;
+}
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+/* ---- level select grid: wear your bad luck openly */
+.select-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 6px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+}
+.select-summary span { color: var(--yellow); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.level-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  /* minmax(0, …): a card can never be widened by its content (no sideways scrolling in the list) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  overflow-x: hidden;
+  gap: 9px;
+  padding: 2px 2px 10px;
+}
+.lvc {
+  position: relative;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.lvc.nho1 { background: #f2ffe6; }
+.lvc.nho2 { background: #fff6d6; }
+.lvc.nho3 { background: #ffe7d1; }
+.lvc.nho4 { background: #ffd8d2; }
+/* "cursed" glow: opacity-only animation of a pseudo element (was a box-shadow animation = repaint every frame) */
+.lvc.nho4::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 4px rgba(255, 93, 93, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  animation: cursed 2.4s ease-in-out infinite;
+}
+@keyframes cursed { 50% { opacity: 1; } }
+.lvc.locked { background: rgba(255, 255, 255, 0.55); box-shadow: none; opacity: 0.6; }
+.lvc-play { width: 100%; text-align: left; padding: 8px 10px 9px; display: flex; flex-direction: column; gap: 3px; }
+.lvc:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.lvc-top { display: flex; align-items: center; gap: 6px; }
+.lvc .num {
+  width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  font-weight: 800;
+  font-size: 14px;
+}
+.lvc.cleared .num { background: var(--teal); color: #fff; }
+.lvc .mech { font-size: 15px; }
+.lvc-title { font-size: 14px; line-height: 1.1; min-height: 31px; }
+.lvc-stats { display: flex; gap: 8px; font-size: 13px; font-weight: 800; }
+.lvc-stats .best { opacity: 0.6; font-weight: 700; }
+.lvc-lock { font-size: 12px; opacity: 0.8; }
+.lvc-star { position: absolute; top: 6px; right: 40px; color: var(--teal); font-weight: 800; }
+.lvc-report {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-size: 15px;
+}
+.modal { z-index: 15; }
+
+/* ---- compact layout for short screens (H < 690, e.g. 16:9 phones) */
+#stage[data-short] .overlay { gap: 8px; padding: 12px 16px; }
+#stage[data-short] .card { padding: 8px 14px 10px; }
+#stage[data-short] .card h2 { font-size: 28px; }
+#stage[data-short] .card.report h2 { font-size: 19px; }
+#stage[data-short] .boy-face { width: 80px !important; height: 80px !important; }
+#stage[data-short] .card blockquote p { font-size: 18px; }
+#stage[data-short] .btn-retry, #stage[data-short] .btn-primary { font-size: 22px; padding: 9px 14px; }
+#stage[data-short] .painful p { font-size: 14px; }
+#stage[data-short] .stat b { font-size: 17px; }
+#stage[data-short] .title .actions { gap: 8px; }
+#stage[data-short] .menu-spacer, #stage[data-short] .title .spacer { min-height: 0; }
+.win-ribbon b, .win-ribbon span { white-space: nowrap; }
+.title .row .btn-secondary { white-space: nowrap; font-size: 15px; padding: 9px 6px; }
+
+/* ================================================================== Phase 5: touch */
+
+/* Decorations never take a tap meant for a real button underneath. */
+.lvc-star, .win-ribbon, .kicker, .chips, .chip, .stats, .nho, .nho-row, .boy-face,
+.select-summary, .report-level, .painful small, .dex-new { pointer-events: none; }
+
+/* Game surface: the browser must not pan, zoom or wait for JS on touch. Lists opt back into
+   vertical panning only (no pinch). */
+#stage, #stage * { touch-action: none; }
+#stage .scrollable, #stage .scrollable * { touch-action: pan-y; }
+
+/* No 300 ms tap delay / no tap highlight anywhere */
+button { touch-action: manipulation; }
+#stage button { touch-action: none; }
+#stage .scrollable button { touch-action: pan-y; }
+
+/* While paused (tab hidden / phone rotated) freeze decorative CSS animations too */
+#stage.paused *, #stage.paused { animation-play-state: paused !important; }
+
+.no-save {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff1c9;
+  border: 2px dashed #e0b23a;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.perf-overlay {
+  position: fixed;
+  left: 4px; right: 4px; top: 4px;
+  z-index: 99;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #7cff9a;
+  font: 600 10px/1.3 ui-monospace, monospace;
+  pointer-events: none;
+}
+.perf-overlay.warn { color: #ffd36b; }
+
+/* ================================================================== Phase 6 */
+/* the kid's pity line ("chế độ thương hại hài hước") */
+.card .pity {
+  position: relative;
+  margin: 2px 0 8px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: #ffeef3;
+  border: 2px solid #ff8fb1;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+  animation: pity-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both;
+}
+.card .pity b { display: block; font-size: 12px; color: #d9467a; margin-bottom: 2px; }
+@keyframes pity-in { from { transform: scale(0.7) rotate(-2deg); opacity: 0; } }
+/* Retry is visibly "not ready yet" during the short lock, then pops ready */
+.btn-retry.locked { opacity: 0.55; filter: saturate(0.6); animation: none; }
+/* Retry's sarcastic bubble goes ABOVE the button so it never covers the "Levels" link below */
+.btn-retry[data-sass]::after { top: auto; bottom: 100%; transform: translate(-50%, -8px); }
+
+/* ================================================================== Phase 7 */
+/* install row: part of the menu flow (bottom), never floating over gameplay */
+.install-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.install-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 14px;
+  border: 2px dashed var(--ink);
+  background: rgba(255, 255, 255, 0.8);
+  font-weight: 800;
+  font-size: 14px;
+}
+.install-ios { flex: 1; font-size: 12px; font-weight: 700; text-align: center; opacity: 0.75; }
+.install-hide { width: 30px; height: 30px; border-radius: 10px; font-size: 13px; opacity: 0.6; }
+
+/* hidden dev stats panel */
+.devstats { z-index: 25; padding: 10px; }
+.ds-card { display: flex; flex-direction: column; max-height: 100%; padding: 10px 12px; text-align: left; }
+.ds-top { display: flex; justify-content: space-between; align-items: center; }
+.ds-top h2 { font-size: 20px !important; color: var(--ink) !important; margin: 0; }
+.ds-note { margin: 4px 0 8px; font-size: 11px; opacity: 0.65; }
+.ds-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+.ds-tile { border: 2px solid var(--ink); border-radius: 10px; padding: 3px 6px; background: #fffaf0; }
+.ds-tile b { display: block; font-size: 17px; line-height: 1.1; }
+.ds-tile small { font-size: 10px; opacity: 0.65; font-weight: 700; }
+.ds-worst { margin: 2px 0 6px; font-size: 13px; font-weight: 800; color: var(--red); }
+.ds-list { flex: 1; min-height: 0; margin-bottom: 8px; }
+.ds-row { padding: 5px 7px; margin-bottom: 5px; border-radius: 10px; border: 2px solid rgba(45, 34, 53, 0.25); }
+.ds-row.v-hard { background: #ffe1dc; border-color: var(--red); }
+.ds-row.v-bland { background: #eef1f5; }
+.ds-row.v-ok { background: #e8fff0; }
+.ds-head { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; }
+.ds-badge { font-size: 11px; font-weight: 800; white-space: nowrap; }
+.ds-row small { display: block; font-size: 11px; line-height: 1.3; opacity: 0.8; }
+.ds-tags { font-family: ui-monospace, monospace; font-size: 10px !important; }
+
+/* ================================================================== Phase 9 */
+/* near-miss retry hook */
+.near-hook {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #fff6d6;
+  border: 3px solid var(--ink);
+  text-align: center;
+  animation: pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.1s both;
+}
+.near-hook b { display: block; font-size: 17px; line-height: 1.2; color: var(--red); }
+.near-hook small { font-size: 12px; font-weight: 700; opacity: 0.7; }
+.nh-bar { position: relative; height: 14px; margin: 6px 22px 2px 0; border-radius: 7px; border: 2px solid var(--ink); background: #fff; }
+.nh-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--teal), var(--yellow), var(--red)); }
+.nh-flag { position: absolute; right: -24px; top: -6px; font-size: 18px; }
+.btn-retry.hot {
+  background: linear-gradient(180deg, #ffd35c, #ff9f43);
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  box-shadow: 0 6px 0 var(--ink);
+  animation: hot-pulse 0.8s ease-in-out infinite;
+}
+@keyframes hot-pulse { 50% { transform: scale(1.05); } }
+/* the glow ring: a static shadow on a pseudo element, only its opacity / scale animate (no repaint) */
+.btn-retry.hot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 9px rgba(255, 159, 67, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  animation: hot-ring 0.8s ease-out infinite;
+}
+@keyframes hot-ring { 0% { opacity: 0.9; transform: scale(0.97); } 100% { opacity: 0; transform: scale(1.06); } }
+.btn-retry.hot.locked, .btn-retry.hot.locked::before { animation: none; }
+
+/* daily challenge button on the title screen */
+.btn-daily {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #7b5cff, #b06cff);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+}
+.btn-daily span { flex: 1; text-align: left; }
+.btn-daily .flame { color: var(--yellow); }
+.btn-daily em { display: inline-block; font-style: normal; font-size: 12px; color: var(--yellow); animation: pulse 1s infinite; } /* inline-block: transform has no effect on an inline box (the pulse was invisible and ran on the main thread) */
+.btn-daily.done { background: linear-gradient(90deg, #3cc6b3, #2fa597); }
+.btn-daily.done em { animation: none; }
+.btn-daily:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+
+/* daily card */
+.daily-card { z-index: 16; }
+.daily-card .card h2 { font-size: 24px; margin: 6px 0 4px; }
+.dc-rule { margin: 6px 0; padding: 6px 10px; border-radius: 12px; background: #f4f0ff; border: 2px solid var(--purple); }
+.dc-rule b { display: block; font-size: 18px; }
+.dc-rule span { font-size: 13px; }
+.dc-nomercy { margin: 4px 0 8px; font-size: 12px; font-weight: 700; opacity: 0.7; }
+.dc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.dc-stat { border: 2px solid var(--ink); border-radius: 12px; padding: 4px 6px; background: #fffaf0; }
+.dc-stat b { display: block; font-size: 20px; }
+.dc-stat small { font-size: 11px; opacity: 0.7; }
+.dc-goal { display: block; font-size: 11px; opacity: 0.65; margin-bottom: 4px; }
+.dc-done { margin: 4px 0; font-weight: 800; color: var(--teal); }
+.dc-next { display: block; font-size: 12px; font-weight: 700; opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+/* special win cards (warm-up / daily) */
+.card.special .special-line { margin: 4px 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
+.card.special .btn-share { margin-top: 8px; width: 100%; }
+/* the daily card sits on top of the busy menu: a darker backdrop keeps its buttons readable */
+.overlay.daily-card { background: rgba(43, 33, 64, 0.9); }
+.daily-card .btn-link { color: #fff; }
+
+/* ================================================================== Phase 10: troll card, challenges, sharing */
+
+/* the troll card can grow (moments, challenge): it scrolls inside the overlay instead of overflowing */
+.overlay > .card.report { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.bao-title {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+  transform: rotate(-1.5deg);
+  pointer-events: none;
+}
+.bao-title.b0 { background: #3cc6b3; }
+.bao-title.b1 { background: #9bd35a; }
+.bao-title.b2 { background: #ffcf5c; }
+.bao-title.b3 { background: #ff9f43; }
+.bao-title.b4 { background: #ff5d5d; color: #fff; }
+.bao-title.b5 { background: var(--purple, #7b5cff); color: #fff; }
+.moments { text-align: left; background: #fffaf0; border: 2px dashed rgba(45, 34, 53, 0.35); border-radius: 12px; padding: 5px 10px; margin-bottom: 8px; pointer-events: none; }
+.moments small { display: block; font-size: 11px; font-weight: 800; color: #7b5cff; }
+.moments-list { margin: 2px 0 0; padding-left: 0; list-style: none; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.moments-list li + li { margin-top: 2px; }
+.share-row.three { grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; }
+.share-row.three .btn-share { font-size: 14px; padding: 8px 2px; white-space: nowrap; }
+.btn-share.btn-challenge { background: var(--ink); color: var(--yellow); }
+#stage[data-short] .moments-list li:nth-child(n + 3) { display: none; }
+#stage[data-short] .bao-title { font-size: 15px; margin-bottom: 6px; }
+
+/* excuse card: rank-up / challenge-lost row */
+.fail-extra { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff3d6; }
+.fail-extra b { font-size: 15px; pointer-events: none; }
+.fail-extra .btn-share { background: var(--yellow); }
+
+/* share fallback sheet: native long-press + text selection allowed here only */
+.share-overlay { z-index: 25; background: rgba(43, 33, 64, 0.92); }
+.share-sheet { display: flex; flex-direction: column; align-items: center; gap: 6px; max-height: calc(100% - 60px); overflow-y: auto; }
+.share-sheet img { max-width: 100%; max-height: 46vh; max-height: 46dvh; border-radius: 12px; border: 2px solid var(--ink); }
+.share-sheet textarea {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-family: inherit;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  resize: none;
+  background: #fffaf0;
+}
+.share-sheet .ss-hint { margin: 0; font-size: 12.5px; font-weight: 700; opacity: 0.75; }
+.share-sheet .ss-hint.inapp { color: #c0392b; opacity: 1; }
+.share-sheet .btn-share { width: 100%; }
+#stage .allow-native, .allow-native {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  touch-action: auto;
+  pointer-events: auto;
+}
+
+/* friend challenge */
+.ch-link { font-size: 15px; padding: 4px 12px; opacity: 0.85; color: var(--ink); text-decoration: underline; }
+.challenge-card .ch-level { display: block; margin-top: 6px; font-weight: 800; opacity: 0.6; }
+.challenge-card .ch-intro { margin: 4px 0; font-size: 16px; font-weight: 700; }
+.challenge-card .ch-from { display: block; font-size: 13px; font-weight: 800; opacity: 0.75; }
+.challenge-card .ch-excuse { margin: 6px 0 0; padding: 4px 10px; border-radius: 12px; background: #f4f0ff; pointer-events: none; }
+.challenge-card .ch-excuse small { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; opacity: 0.6; }
+.challenge-card .ch-excuse p { margin: 2px 0; font-size: 14px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.challenge-card .ch-taunt { margin: 6px 0 2px; font-size: 13px; font-weight: 700; font-style: italic; opacity: 0.8; }
+.challenge-card .ch-taunt-row { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; }
+.challenge-card .ch-taunt-row .ch-taunt { flex: 1 1 auto; min-width: 0; margin: 0; }
+.ch-reroll { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; font-size: 18px; line-height: 1; }
+/* short phones: the hook stays (it is the point of the card); the rules line goes */
+#stage[data-short] .challenge-card .dc-nomercy { display: none; }
+#stage[data-short] .challenge-card .ch-excuse p { -webkit-line-clamp: 1; }
+/* the loss card's side button = the dare */
+.btn-sum-share.dare { background: #b9a7ff; }
+.challenge-card .ch-goal {
+  margin: 6px 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 19px;
+  font-weight: 800;
+}
+.ch-input {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: inherit;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ch-input.shake { animation: shake 0.35s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+.ch-error { min-height: 1.2em; margin: 6px 0 0; color: var(--red); font-weight: 800; font-size: 14px; }
+/* short phones: the troll card drops its decorations so the share row stays on screen */
+#stage[data-short] .card.report .painful .chips { display: none; }
+#stage[data-short] .card.report .nho-row { margin-bottom: 6px; }
+#stage[data-short] .moments-list { font-size: 12px; }
+#stage[data-short] .card.report .bao-title { margin-bottom: 5px; padding: 1px 12px; }
+#stage[data-short] .card.report .stats, #stage[data-short] .card.report .painful, #stage[data-short] .moments { margin-bottom: 6px; }
+
+/* ================================================================== Phase 11: locker + hall of shame */
+
+/* "NEW" dot on whatever has unseen unlocks */
+.new-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  animation: pulse 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-locker { position: relative; width: 100%; font-size: 15px; padding: 8px 6px; }
+#stage[data-short] .btn-locker { padding: 6px; }
+
+/* rubber stamp on the excuse / win card (Locker fail & win reactions) */
+.card.fail, .card.report, .card.special { position: relative; }
+.stamp {
+  position: absolute;
+  top: 10px;
+  right: 6px;
+  padding: 2px 8px;
+  border: 3px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(14deg);
+  pointer-events: none;
+  animation: stamp 0.35s cubic-bezier(0.3, 1.8, 0.5, 1) 0.25s both;
+  z-index: 2;
+}
+.stamp.win { border-color: var(--teal); color: var(--teal); right: 4px; top: 6px; }
+@keyframes stamp { from { transform: scale(3) rotate(30deg); opacity: 0; } }
+
+/* locker screen */
+.lk-tabs { display: flex; flex: 1; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; }
+.lk-tabs button { position: relative; flex: 1; padding: 6px 4px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+.lk-tabs button.on { background: var(--ink); color: #fff; }
+.lk-tabs .new-dot { top: 3px; right: 3px; width: 10px; height: 10px; }
+.lk-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.lk-head { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 6px 10px; background: #fff; border: 3px solid var(--ink); border-radius: 18px; }
+.lk-head .boy-face { flex: none; }
+.lk-sum b { display: block; font-size: 17px; }
+.lk-sum small { display: block; font-size: 12px; font-weight: 700; opacity: 0.7; line-height: 1.25; margin-top: 2px; }
+.lk-list { flex: 1; min-height: 0; padding-bottom: 14px; }
+.lk-list h3 { margin: 12px 0 6px; font-size: 16px; }
+.lk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.lk-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px 6px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--ink);
+  text-align: center;
+}
+.lk-item .em { font-size: 28px; line-height: 1.1; }
+.lk-item b { font-size: 12.5px; line-height: 1.15; }
+.lk-item small { font-size: 10.5px; font-weight: 700; opacity: 0.7; line-height: 1.2; }
+.lk-item small.tag { opacity: 1; color: #fff; background: var(--teal); border-radius: 999px; padding: 0 7px; }
+.lk-item.on { background: #e6fbf7; border-color: var(--teal); box-shadow: 0 3px 0 var(--teal); }
+.lk-item.locked { background: rgba(255, 255, 255, 0.55); border-style: dashed; box-shadow: none; }
+.lk-item.locked .em { filter: grayscale(1); opacity: 0.6; }
+.lk-item:not(.locked):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.lk-bar { width: 80%; height: 6px; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; background: #eee; }
+.lk-bar i { display: block; height: 100%; background: var(--purple); }
+.lk-item small.lk-num { opacity: 0.55; }
+.lk-item > * { pointer-events: none; }
+
+/* hall of shame */
+.hall-head { margin: 10px 0 8px; text-align: center; }
+.titles { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+.titles-head { font-size: 16px; text-align: center; }
+.title-row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border-radius: 14px; border: 2px solid var(--ink, #222); background: #fff; color: inherit; font: inherit; text-align: left; }
+.title-row.on { background: var(--yellow, #ffcf5c); }
+.title-row.locked { opacity: 0.55; border-style: dashed; }
+.title-row:not(:disabled):active { transform: scale(0.97); }
+.title-row .tr-ic { font-size: 22px; }
+.title-row .tr-txt { display: flex; flex-direction: column; min-width: 0; }
+.title-row .tr-txt b { font-size: 14px; }
+.title-row .tr-txt small { font-size: 12px; font-weight: 700; opacity: 0.7; }
+.hall-head b { display: block; font-size: 19px; }
+.hall-head small { font-size: 12px; font-weight: 700; opacity: 0.7; }
+.hall-card {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.hall-card .hc-top { display: flex; align-items: center; gap: 8px; }
+.hall-card .hc-ic { font-size: 22px; }
+.hall-card .hc-top b { font-size: 15px; }
+.hall-card .hc-val { margin-top: 2px; font-size: 18px; font-weight: 800; color: var(--red); line-height: 1.2; }
+.hall-card .hc-meta { display: block; font-size: 12px; font-weight: 700; opacity: 0.65; }
+.hall-card .hc-ex { margin: 4px 0 0; font-size: 14px; font-weight: 700; font-style: italic; opacity: 0.85; }
+.hall-card.empty { background: rgba(255, 255, 255, 0.55); border-style: dashed; box-shadow: none; }
+.hall-card.empty .hc-val { color: var(--ink); opacity: 0.5; font-size: 14px; }
+
+/* ================================================================== Phase 12: welcome back, surprise rhythm */
+.welcome-card .card { display: flex; flex-direction: column; align-items: center; }
+.welcome-card .boy-face { margin: 4px 0 0; }
+.wb-line { margin: 4px 0 2px; font-size: 19px; font-weight: 800; line-height: 1.25; }
+.wb-away { font-size: 12px; font-weight: 700; opacity: 0.6; }
+.wb-goal { width: 100%; margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: #fff3d6; border: 2px dashed var(--ink); }
+.wb-goal small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; opacity: 0.65; }
+.wb-goal b { display: block; font-size: 16px; line-height: 1.2; }
+.wb-goal span { display: block; font-size: 13px; font-weight: 700; opacity: 0.8; margin-top: 2px; }
+.welcome-card > * { pointer-events: auto; }
+.wb-goal, .wb-line, .wb-away, .wb-ctx { pointer-events: none; }
+.wb-ctx { display: block; margin-top: 8px; font-size: 13px; font-weight: 800; }
+/* two small exits under the big button: sized by their text (equal halves cut "Bỏ qua · Vào Menu" at 360 px) */
+.wb-links { display: flex; justify-content: space-evenly; gap: 4px; width: 100%; }
+.wb-links .btn-link { flex: 0 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+.wb-long_away .wb-line { color: var(--purple); }
+#stage[data-short] .welcome-card .boy-face { display: none; }
+#stage[data-short] .wb-line { font-size: 16px; }
+/* curiosity line between the troll card and "Next" */
+.win-teaser {
+  margin: -4px 0 -2px;
+  padding: 0 6px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 2px 0 var(--ink);
+  animation: teaser 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes teaser { 50% { transform: translateY(-2px); } }
+#stage[data-short] .win-teaser { font-size: 13px; }
+.ds-kpis { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; text-align: left; font-weight: 700; font-size: 12px; }
+
+/* ================================================================== Mobile audit: touch targets */
+/* Small buttons keep their look but get an invisible touch slop (≥ 44 px effective, Apple HIG / Material 48dp).
+   ::before is free on these (data-troll uses ::before only for "dodge", ::after for speech bubbles). */
+.icon-btn, .lang button, .ch-link, .install-hide, .hud-sound { position: relative; }
+.icon-btn::before { content: ''; position: absolute; inset: -7px -4px; }
+.hud-sound::before, .install-hide::before, .lvc-report::before { content: ''; position: absolute; inset: -8px; }
+.lang button { min-width: 46px; }
+.install-btn { min-height: 44px; }
+.lang button::before, .ch-link::before { content: ''; position: absolute; inset: -6px 0; }
+.icon-btn > *, .lang button > * { pointer-events: none; }
+
+/* ---- on-device debug overlay (?debug): never takes a tap */
+.debug-overlay {
+  position: fixed;
+  left: calc(env(safe-area-inset-left, 0px) + 4px);
+  right: calc(env(safe-area-inset-right, 0px) + 4px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 4px);
+  z-index: 9999;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #9dff9d;
+  font: 10px/1.35 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  pointer-events: none;
+}
+.debug-overlay.warn { color: #ffb36b; }
+.debug-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #ff3df0;
+  border-radius: 50%;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+}
+.debug-ring.hit { animation: debug-ring 0.7s ease-out forwards; }
+@keyframes debug-ring { from { opacity: 1; } to { opacity: 0; } }
+.debug-probe {
+  position: fixed;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.ds-debug { width: 100%; margin-top: 8px; }
+/* infinite pulses get their own compositor layer: no main-thread style work per frame */
+.btn-retry, .btn-daily em, .new-dot { will-change: transform; }
+
+/* ================================================================== One-handed UX: instant touch feedback */
+/* Pressed look on the SAME frame as the finger (class set in the pointerdown handler, no transition in),
+   then a short spring back out. Uses the individual `scale` property, so it stacks with any transform /
+   pulse animation / troll dodge already on the button instead of fighting it. */
+button { transition: scale 0.14s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.14s; }
+button.pressing { scale: 0.94; filter: brightness(0.92); transition: none; }
+.btn-retry.pressing, .btn-primary.pressing { scale: 0.96; }
+.lvc-play.pressing, .lk-item.pressing { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) { button.pressing { scale: 1; } #stage.jolt { animation: none; } }
+
+/* thumb zone: titles at the top, "Back" at the bottom of list screens */
+.screen .topbar h2:only-child { margin: 0 auto; text-align: center; }
+.screen .topbar > .lk-tabs:only-child { flex: 1; }
+.bottom-bar { flex: none; padding-top: 10px; }
+.bottom-bar .btn-back { display: block; width: 100%; min-height: 48px; font-size: 18px; box-shadow: 0 4px 0 var(--ink); }
+.bottom-bar .btn-back:active { box-shadow: 0 1px 0 var(--ink); }
+#stage[data-short] .bottom-bar { padding-top: 6px; }
+#stage[data-short] .bottom-bar .btn-back { min-height: 44px; font-size: 16px; }
+
+/* ---------------------------------------------------------------- Level summary card (ui/SummaryCard.ts) */
+.sum {
+  width: 100%;
+  min-width: 0;
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  border: 2px dashed rgba(45, 34, 53, 0.35);
+  border-radius: 14px;
+  background: #fffaf0;
+  text-align: left;
+}
+.overlay > .sum { border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); background: #fff; }
+.sum-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sum-near .sum-status { background: var(--red); animation: sum-wobble 1.2s ease-in-out infinite; }
+.sum-win .sum-status { background: var(--teal); }
+@keyframes sum-wobble { 50% { transform: rotate(-2deg) scale(1.04); } }
+.sum-title { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 6px; font-size: 16px; }
+.sum-title b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-title .st-ic { font-size: 20px; flex: none; }
+.sum-title.none { font-size: 13px; font-weight: 700; opacity: 0.6; }
+.sum-new {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.sum-excuse { margin: 6px 0 0; font-size: 15px; font-weight: 800; font-style: italic; line-height: 1.25; }
+.sum-stats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 13px; font-weight: 700; opacity: 0.8; }
+.sum-stat { white-space: nowrap; }
+/* primary (flex) + share (fixed square): two clearly separate thumb targets */
+.sum-actions { display: flex; align-items: stretch; gap: 18px; width: 100%; }
+/* the primary button pulses to scale(1.04) FROM ITS RIGHT EDGE: the edge next to Share never moves,
+   so the gap (= the dead zone between the two hit-boxes, transforms included) stays 18 px at every frame */
+.sum-actions > .btn-retry { flex: 1; min-width: 0; width: auto; transform-origin: 100% 50%; }
+.btn-sum-share {
+  flex: none;
+  width: 72px;
+  min-height: 64px;
+  padding: 4px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.1;
+}
+.btn-sum-share:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.btn-sum-share.busy { opacity: 0.55; }
+.sum-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+@media (max-height: 640px) {
+  .sum { padding: 6px 8px; }
+  .sum-title { margin-top: 4px; font-size: 15px; }
+  .sum-stats { margin-top: 4px; }
+}
+/* the fail / near card never pushes the actions off a short phone: the card shrinks and scrolls inside,
+   the near-miss banner, the action row and the links always stay on screen (thumb zone) */
+.overlay > .card.fail { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.overlay > .near-hook, .overlay > .sum-actions, .overlay > .btn-retry, .overlay > .btn-link, .overlay > .sum-links, .overlay > .sum { flex: none; }
+@media (max-height: 700px) {
+  .card.fail .sum { margin-top: 4px; padding: 5px 8px; }
+  .card.fail .sum-status { font-size: 11px; padding: 1px 8px; }
+  .card.fail .sum-title { margin-top: 3px; font-size: 14px; }
+  .card.fail .sum-title .st-ic { font-size: 16px; }
+  .card.fail .sum-stats { margin-top: 3px; font-size: 12px; }
+  .overlay:has(.near-hook) { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .near-hook { padding-top: 6px; padding-bottom: 6px; }
+  .near-hook b { font-size: 15px; }
+}
+
+/* warm-up "Bỏ qua ›": a small, calm pill under the HUD (top right: never in the thumb zone of the bait) */
+.hud-skip {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  pointer-events: auto;
+  padding: 6px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hud-skip::before { content: ''; position: absolute; inset: -6px; } /* 48 px touch target */
+.hud-skip:active { transform: translateY(2px); }
+
+/* PWA: new build waiting (core/Updater.ts) + build stamp for bug reports */
+.update-pill {
+  display: block;
+  margin: 6px auto 0;
+  padding: 6px 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+}
+.build-tag { margin: 4px 0 0; text-align: center; font-size: 10px; font-weight: 700; opacity: 0.45; }
+
+/* ---------------------------------------------------------------- level select: Báo Thủ header, state chips, fail badge, Test row */
+.ls-titles { margin: 0 12px 6px; padding: 8px 10px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--ink); pointer-events: auto; }
+.lst-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lst-ic { font-size: 26px; flex: none; }
+.lst-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.lst-txt b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lst-txt b.none { opacity: 0.6; }
+.lst-txt small { font-size: 11px; font-weight: 700; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lst-count { flex: none; width: 58px; text-align: right; }
+.lst-count small { font-size: 12px; font-weight: 800; }
+.lst-bar { height: 6px; margin-top: 3px; border-radius: 3px; background: rgba(45, 34, 53, 0.15); overflow: hidden; }
+.lst-bar i { display: block; height: 100%; background: var(--yellow); }
+.lst-actions { display: flex; gap: 8px; margin-top: 6px; }
+.ls-pill { flex: 1; min-height: 40px; padding: 4px 8px; border-radius: 12px; border: 2px solid var(--ink); background: var(--cream, #fff4e0); font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); }
+.ls-pill:active { transform: translateY(2px); }
+.ls-test { display: flex; align-items: center; gap: 6px; margin: 0 12px 6px; pointer-events: auto; }
+.ls-test small { font-weight: 800; font-size: 12px; }
+.ls-pill.test { background: #e9e4ff; min-height: 36px; font-size: 12px; }
+.lvc-foot { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-width: 0; }
+.lvc-foot .nho.mini { flex: 1; min-width: 0; margin: 0; }
+.lvc-foot .nho.mini i { width: auto; flex: 1 1 0; min-width: 6px; max-width: 18px; }
+.lvc { min-width: 0; }
+.lvc-title, .lvc-stats { min-width: 0; overflow-wrap: anywhere; }
+.lvc-state { margin-left: auto; flex: none; padding: 1px 6px; border-radius: 8px; font-size: 10px; font-weight: 800; white-space: nowrap; background: rgba(45, 34, 53, 0.1); }
+.lvc-state.s-cleared { background: var(--teal); color: #fff; }
+.lvc-state.s-open { background: var(--yellow); }
+.lvc-stats .fails.zero { opacity: 0.75; }
+.ds-top-failed { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; }
+.ds-top-failed small { font-weight: 700; }
+.ds-top-row.r0 { color: var(--red); }
+.ds-wipe { width: 100%; margin-top: 8px; background: #fff; }
+.ds-wipe.armed { background: var(--red); color: #fff; }
+
+/* ---- Daily Troll Challenge: streak note + "Độ nhọ hôm nay" box (daily card) */
+.dc-stat.ok { background: #e6fbf6; border-color: var(--teal); }
+.dc-broken { display: block; margin: -2px 0 6px; font-size: 12px; font-weight: 800; color: #c0392b; }
+.du-box { margin: 6px 0 6px; padding: 6px 8px; border: 2px dashed var(--ink); border-radius: 12px; background: #fff; text-align: left; }
+.du-box.r5, .du-box.r6 { background: #fff0f0; }
+.du-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.du-head small { font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; opacity: 0.6; white-space: nowrap; }
+.du-rank { flex: 1 1 auto; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ls-pill.du-share { flex: 0 0 auto; min-height: 36px; padding: 2px 10px; font-size: 12px; }
+.du-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.du-cell { text-align: center; border-radius: 8px; background: #f4f0ff; padding: 2px 0; }
+.du-cell b { display: block; font-size: 17px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.du-cell small { display: block; font-size: 10px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.du-empty { margin: 4px 0 0; font-size: 12px; opacity: 0.7; }
+.du-quote { margin: 4px 0 0; font-size: 12px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#stage[data-short] .dc-nomercy, #stage[data-short] .daily-card .dex-new { display: none; }
+#stage[data-short] .du-quote { -webkit-line-clamp: 1; }
+
+/* 📅 entry in the level select summary bar (full-width row: the header pills have no room left) */
+.select-summary { align-items: center; padding: 4px 4px 4px 10px; }
+.ss-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.ss-txt b, .ss-txt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.select-summary .ls-daily { pointer-events: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; min-height: 38px; padding: 4px 10px; font-size: 13px; white-space: nowrap; background: linear-gradient(90deg, #ffcf5a, #ff9f43); }
+.select-summary .ls-daily.done { background: linear-gradient(90deg, #8fe3d6, #5cc9b8); }
+.select-summary .ls-daily em { font-style: normal; font-size: 10px; }
+
+/* "new Báo Thủ title" banner (ui/TitleBanner.ts): top of the stage, never takes a touch, ≤ 3 lines + a small line;
+   toasts shown meanwhile line up below it (ReportCard.toast) */
+.title-banner {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fff7d6, #ffe08a);
+  box-shadow: 0 4px 0 var(--ink);
+  color: var(--ink);
+  pointer-events: none !important;
+  animation: title-banner 3.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+.title-banner * { pointer-events: none !important; }
+.tb-ic { flex: 0 0 auto; font-size: 30px; line-height: 1; }
+.tb-txt { flex: 1 1 auto; min-width: 0; }
+.tb-kicker { display: block; font-size: 11px; font-weight: 900; letter-spacing: 0.6px; color: #b0420e; }
+.tb-line { margin: 2px 0 0; padding-bottom: 3px; font-size: 13px; font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tb-more { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title-banner.compact { padding: 4px 10px; }
+.title-banner.compact .tb-ic { font-size: 20px; }
+.title-banner.compact .tb-line, .title-banner.compact .tb-more { display: none; }
+@keyframes title-banner {
+  0% { opacity: 0; transform: translateY(-120%); }
+  8%, 88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes title-banner { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* very short phones (iPhone SE 1st gen, 320×568): the win / report card must show its share row without scrolling.
+   The "Khoảnh khắc cười" list (also in the share image) and the painful-excuse label make room. */
+@media (max-height: 600px) {
+  .win-overlay .card .moments { display: none; }
+  .win-overlay .card .painful small { display: none; }
+  .win-overlay .card .painful { padding: 4px 8px; margin-bottom: 6px; }
+  .win-overlay .card .report-level { margin-bottom: 2px; }
+  .win-overlay .card .kicker { margin-bottom: 2px; }
+}

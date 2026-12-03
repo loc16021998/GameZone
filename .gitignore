@@ -1,0 +1,8 @@
+node_modules
+dist
+dev-dist
+
+# local / editor noise
+.DS_Store
+*.log
+*.local
