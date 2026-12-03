@@ -1,3 +1,4 @@
+import { ui } from '../i18n';
 import { el, onTap, tree } from './dom';
 
 /** Top bar during play (exit, title, time bar) + the instruction banner shown at level start. */
@@ -30,7 +31,8 @@ export class Hud {
   show(label: string, title: string, instruction: string, quick: boolean) {
     this.root.classList.remove('hidden');
     this.title.textContent = `${label} · ${title}`;
-    this.banner.textContent = instruction;
+    // the instruction + (first entry only) a small "tap to start" that fades in once a tap can skip
+    this.banner.replaceChildren(document.createTextNode(instruction), ...(quick ? [] : [el('small', 'banner-tap', ui().tapToStart)]));
     this.banner.classList.remove('hidden', 'out');
     this.banner.classList.toggle('quick', quick);
     // restart the CSS animation

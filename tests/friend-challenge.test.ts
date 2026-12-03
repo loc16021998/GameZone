@@ -283,3 +283,25 @@ describe('Thẻ Lời Khiêu Chiến (receiving a dare)', () => {
     c.close();
   });
 });
+
+describe('the dare message on a phone chat (Zalo / Messenger)', () => {
+  it.each(['vi', 'en'] as const)('%s: worst case (longest level title, 99 fails, a title, the longest excuse, a long site URL) stays short and pasteable', (lang) => {
+    setLang(lang);
+    const defs = levelRegistry.list();
+    const i = defs.reduce((b, d, k) => (d.strings[lang].title.length > defs[b].strings[lang].title.length ? k : b), 0);
+    const lvlTitle = defs[i].strings[lang].title;
+    const longestEx = ALL_EXCUSES.reduce((a, e) => (e[lang].length > a[lang].length ? e : a));
+    const s = { lvl: i + 1, fails: 99, target: 10 };
+    const site = 'https://loc16021998.github.io/GameZone/';
+    const m = challengeMessage(s, lvlTitle, i + 1, { link: challengeUrl({ ...s, title: 'spiritual', ex: excuseId(longestEx) }, site), titleName: '🔮 Báo Thủ Hệ Tâm Linh', excuse: longestEx[lang] });
+    const lines = m.text.split('\n');
+    expect(m.text.length).toBeLessThanOrEqual(MAX_INPUT); // pasting the whole message into "Nhập mã" still works
+    // templates are ≤ 130 (challenge-lines.test); with the longest real level title the dare is ≤ 160 and starts with
+    // the hook ("⚔️ Mình thua \"…\" 99 lần"), so a truncated chat preview still shows it
+    expect(lines[0].length).toBeLessThanOrEqual(160);
+    expect(lines[0]).toMatch(/^⚔️/);
+    expect(lines.some((l) => l === `👉 ${m.link}`)).toBe(true); // the link alone on its line: tappable in every chat app
+    expect(m.text).not.toMatch(/[!?]\.(?!\.)/);
+    expect(parseChallengeInput(m.text)).toMatchObject(s); // the whole pasted message decodes
+  });
+});

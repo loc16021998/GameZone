@@ -74,12 +74,11 @@ beforeEach(() => setMultiTouch(5));
 describe('registry: the boss closing 46–51', () => {
   it('registered right after the mini-boss 51 (play position 52), the 51 levels before it untouched', () => {
     const ids = levelRegistry.ids();
-    expect(ids).toHaveLength(52);
     expect(ids[50]).toBe('51-gate-guard');
     expect(ids[51]).toBe(ID);
     expect(levelRegistry.indexOf(ID)).toBe(51);
     expect(ids.slice(17)).toEqual([...PACK, ...EXTRA]);
-    expect(EXTRA.at(-1)).toBe(ID);
+    expect(EXTRA[EXTRA.indexOf(ID) - 1]).toBe('51-gate-guard');
   });
   it('valid metadata: validator clean, misdirection, 28 s from balance.ts, banners + budgets fit the time limit', () => {
     const d = def();

@@ -152,7 +152,12 @@ button {
 }
 .banner.in { animation: banner-in 0.22s ease-out forwards; }
 .banner.quick { font-size: 18px; top: 64px; padding: 8px 12px; }
-.banner.out { animation: banner-out 0.5s ease-in forwards; }
+/* "Chạm để bắt đầu": fades in when a tap can skip the banner (core/introTiming.ts INTRO_SKIP_AFTER = 0.8 s) */
+.banner-tap { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; opacity: 0; animation: banner-tap 0.3s ease-out 0.8s forwards; }
+@keyframes banner-tap { to { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .banner-tap { animation: none; opacity: 0.7; } }
+/* the level is live: get out of the way fast (it used to fade in 0.5 s ease-in and cover the start / a boss phase banner) */
+.banner.out { animation: banner-out 0.22s ease-out forwards; }
 @keyframes banner-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
 @keyframes banner-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-20px); } }
 
@@ -1456,12 +1461,19 @@ button.pressing { scale: 0.94; filter: brightness(0.92); transition: none; }
   @keyframes title-banner { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
 }
 
-/* very short phones (iPhone SE 1st gen, 320×568): the win / report card must show its share row without scrolling.
+/* short phones (≤ 680 px tall: 320×568, 360×640): the win / report card must show its share row without scrolling.
    The "Khoảnh khắc cười" list (also in the share image) and the painful-excuse label make room. */
-@media (max-height: 600px) {
+@media (max-height: 680px) {
   .win-overlay .card .moments { display: none; }
   .win-overlay .card .painful small { display: none; }
   .win-overlay .card .painful { padding: 4px 8px; margin-bottom: 6px; }
   .win-overlay .card .report-level { margin-bottom: 2px; }
   .win-overlay .card .kicker { margin-bottom: 2px; }
 }
+
+/* one-hand floor on every phone height (the short-phone tier used to shrink "⚔️ NHẬN KÈO NGAY" to 43 px with "Đóng"
+   7 px below it): main actions ≥ 50 real px, secondary links / 🔄 ≥ 44 real px, and a clear gap between "accept" and "close" */
+.overlay .btn-retry, .overlay .btn-primary { min-height: 56px; } /* the stage scales: 56 → ≥ 50 real px on a 320 px phone */
+.overlay .btn-link { min-height: 50px; } /* ≥ 44 real px at 320 */
+.ch-reroll { width: 50px; height: 50px; }
+.challenge-card .btn-retry + .btn-link, .daily-card .btn-retry + .btn-link { margin-top: 6px; }

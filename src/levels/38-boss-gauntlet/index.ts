@@ -409,7 +409,8 @@ export default defineLevel<S, typeof TUNE>({
         g.fillStyle = 'rgba(255,255,255,0.6)';
         rr(g, 26, 90, (W - 52) * clamp(1 - phaseT / T.BUDGET, 0, 1), 3, 2);
         g.fill();
-        if (flash > 0) {
+        // not while the engine's instruction card is up (ctx.time = 0): the phase banner then shows in full, uncovered
+        if (flash > 0 && ctx.time > 0) {
           g.strokeStyle = col;
           g.globalAlpha = flash / T.FLASH;
           g.lineWidth = 14;

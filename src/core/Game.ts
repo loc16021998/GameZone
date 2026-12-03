@@ -73,6 +73,7 @@ import { DevStats } from '../ui/DevStats';
 import { buildReportCard, toast } from '../ui/ReportCard';
 import { Install } from './Install';
 import { PlayMetrics } from '../systems/PlayMetrics';
+import { canSkipIntro, introSeconds } from './introTiming';
 
 /** Sub-phases inside the `playing` state. */
 type Phase = 'intro' | 'live' | 'ending';
@@ -80,8 +81,7 @@ type Ending =
   | { kind: 'win'; payload: StatePayloads['win'] }
   | { kind: 'fail'; payload: StatePayloads['fail_excuse'] };
 
-const INTRO_FULL = 1.1; // first time a level opens: read the instruction
-const INTRO_QUICK = 0.3; // on retry: total restart stays < 0.5 s
+// the instruction banner: 2–3.2 s by text length (a tap skips it after 0.8 s), 0.3 s on a retry: core/introTiming.ts
 const END_BEAT = 0.55; // pause before the excuse overlay (normal fail)
 const HOOK_END_BEAT = 0.35; // warm-up: the kid's dazed look, then straight to the excuse
 const END_WIN = 1.0;
@@ -199,6 +199,9 @@ export class Game {
   private idx = 0;
   private phase: Phase = 'intro';
   private phaseT = 0;
+  /** the instruction banner of this attempt: its full length, and whether it was a quick (retry) one */
+  private introTotal = 0;
+  private introQuick = false;
   private ending: Ending | null = null;
   private restartRequestedAt = 0;
   private timerPoked = false;
@@ -226,6 +229,12 @@ export class Game {
     });
     // iOS Safari / Android Chrome autoplay policy: start audio on the very first gesture, anywhere
     this.audio.attachUnlock(window);
+    // "Chạm để bắt đầu": a tap (finger lifted) on the play area ends the instruction banner early
+    stage.addEventListener('pointerup', (e) => {
+      if (this.fsm.state !== 'playing' || this.phase !== 'intro' || this.input.cancelled) return;
+      if ((e.target as Element).closest?.('button, .overlay:not(.hidden)')) return;
+      if (canSkipIntro(this.introTotal - this.phaseT, this.introQuick)) this.phaseT = 0;
+    });
     stage.addEventListener('pointerdown', (e) => {
       this.audio.unlock();
       const r = stage.getBoundingClientRect();
@@ -662,7 +671,8 @@ export class Game {
     this.hud.show(label, s.title, instruction, quick);
     this.hud.setSkip(mode === 'hook' ? ui().hookSkip : null);
     this.phase = 'intro';
-    this.phaseT = quick ? INTRO_QUICK : INTRO_FULL;
+    this.introQuick = quick;
+    this.introTotal = this.phaseT = introSeconds(instruction, quick);
     if (mode === 'normal' && fails >= 3 && Math.random() < 0.5) this.troll.poke('exit', 1.8);
     // a title banner still showing (fast "Thử lại ngay"): it shrinks to one line and leaves, the level stays clear
     this.titleBanner.shrink();

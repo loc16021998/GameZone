@@ -500,7 +500,8 @@ export default defineLevel<S, typeof TUNE>({
           }
         }
         // phase banner + flashing border
-        if (flash > 0 && phase < 3) {
+        // not while the engine's instruction card is up (ctx.time = 0): the phase banner then shows in full, uncovered
+        if (flash > 0 && phase < 3 && ctx.time > 0) {
           g.strokeStyle = col;
           g.lineWidth = Math.sin(ctx.time * 30) > 0 ? 12 : 4;
           g.strokeRect(4, 4, W - 8, H - 8);

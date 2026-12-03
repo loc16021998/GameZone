@@ -47,6 +47,22 @@ describe('the line bank', () => {
   });
 });
 
+describe('punctuation with the real game title ("Bình Tĩnh Nào, Cậu Bé!" ends with "!")', () => {
+  it('no line of any group ever renders "!." or "?." (it used to say "…Cậu Bé!.")', () => {
+    for (const lang of ['vi', 'en'] as const) {
+      const game = lang === 'vi' ? 'Bình Tĩnh Nào, Cậu Bé!' : 'Calm Down, Kid!';
+      for (const g of CHALLENGE_GROUPS)
+        for (const lines of Object.values(CHALLENGE_LINES[lang][g]))
+          for (const l of lines ?? []) {
+            const out = renderLine(l, { ...FULL, game, lvl: 'Bấm Đi Nào!' });
+            expect(out, `${lang}/${g}: ${out}`).not.toMatch(/[!?]\.(?!\.)/);
+          }
+    }
+    expect(renderLine('⚔️ Thua 6 lần trong {game}. Cậu dám không?', { game: 'Bình Tĩnh Nào, Cậu Bé!' })).toBe('⚔️ Thua 6 lần trong Bình Tĩnh Nào, Cậu Bé! Cậu dám không?');
+    expect(renderLine('Chờ chút...', {})).toBe('Chờ chút...'); // a real ellipsis is untouched
+  });
+});
+
 // ====================================================================== interpolation
 describe('renderLine: safe interpolation', () => {
   it('fills {fails} {target} {diff} as non-negative whole numbers', () => {

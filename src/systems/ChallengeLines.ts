@@ -43,6 +43,8 @@ export function renderLine(t: string, vars: LineVars): string {
     .replace(PH, (_m, k: string) => valueOf(k, vars) ?? '')
     .replace(/\(\s*\)|“\s*”|"\s*"/g, '')
     .replace(/\s+([,.!?:;…])/g, '$1')
+    // a value that already ends a sentence ("Bình Tĩnh Nào, Cậu Bé!") never gets a 2nd stop: "Cậu Bé!." → "Cậu Bé!"
+    .replace(/([!?])\.(?!\.)/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

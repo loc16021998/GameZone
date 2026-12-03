@@ -1815,6 +1815,55 @@ Bắt đầu đợt quét: typecheck sạch, **1845/1845** test đạt (thêm 2 
 - ~~Phiên bản vẫn là 0.2.0.~~ Đã đổi sang **1.0.0** (`package.json`; màn hình tiêu đề hiện `v1.0.0 · ngày giờ build`).
 - Chưa kiểm trên iPhone / Android thật và webview Zalo (checklist ở mục "Tự kiểm trên điện thoại").
 
+## Hướng dẫn đầu màn: đủ thời gian để đọc (sau v1.0.0)
+
+Trước đây câu hướng dẫn chỉ hiện cố định 1,1 s, câu dài đọc không kịp. Giờ ([core/introTiming.ts](src/core/introTiming.ts)):
+- **Thời gian theo độ dài câu:** 1,2 s + 0,025 s × số ký tự, trong khoảng **2–3,2 s** (màn 1: 2,3 s, màn 52: 2,7 s). Trong lúc đó màn đứng yên, đồng hồ chưa chạy.
+- **"👆 Chạm để bắt đầu"** hiện mờ dưới câu hướng dẫn sau 0,8 s. Chạm vào vùng chơi (tính khi **nhấc ngón**) là vào màn ngay, nên cú chạm này không lọt vào màn thành một lần nhấn hay thả. Chạm trước 0,8 s bị bỏ qua để tránh lỡ tay.
+- **"Thử lại ngay"** vẫn 0,3 s, không có dòng "Chạm để bắt đầu" (đo trên Chrome: chơi lại được sau 209 ms).
+- Test: [tests/intro-timing.test.ts](tests/intro-timing.test.ts) (52 màn × 2 ngôn ngữ đều nằm trong 2–3,2 s, ngưỡng chạm, banner).
+
+## Bản vá sau v1.0.0 (chưa có phản hồi người chơi thật)
+
+Mẫu phản hồi playtest vẫn để trống, nên bản vá **không chỉnh độ khó hay gợi ý mò**: chưa có số liệu, đổi tùy tiện dễ làm hỏng chính các màn đang vui. Bản vá chỉ gồm các lỗi kiểm chứng được trên code và Chrome:
+
+| Nhóm | Lỗi | Sửa | File |
+|---|---|---|---|
+| Thách đấu | Câu thách đấu đọc "…trong Bình Tĩnh Nào, Cậu Bé!." (tên game đã có "!") | `renderLine` bỏ dấu chấm thừa sau "!" / "?" (dấu "..." giữ nguyên) | `src/systems/ChallengeLines.ts` |
+| Thách đấu | Chưa có gì khóa độ dài tin nhắn | Test trường hợp xấu nhất (tên màn dài nhất, 99 lần thua, danh hiệu, câu bào chữa dài nhất, URL dài): 406 ký tự ≤ 600, nên dán cả tin vào ô "Nhập mã" vẫn đọc được; dòng đầu ≤ 160 và mở đầu bằng "⚔️"; link nằm riêng một dòng | `tests/friend-challenge.test.ts`, `tests/challenge-lines.test.ts` |
+| Nút mobile | 320×568: "⚔️ NHẬN KÈO NGAY" chỉ cao 43 px, "Đóng" cách 7 px, 🔄 36 px | Sàn chiều cao cho các thẻ nổi (đã bù tỉ lệ co của stage): nút chính ≥ 50 px thật, "Đóng" / 🔄 ≥ 44 px, khoảng cách "Nhận kèo" → "Đóng" 12 px | `src/styles.css` |
+| Nút mobile | Nút chính cao hơn → ở 360×640 hàng chia sẻ của thẻ thắng (màn 29, 33) bị đẩy vào vùng cuộn | Bậc thu gọn thẻ thắng nới từ ≤ 600 lên ≤ 680 px | `src/styles.css` |
+| Boss | Lúc thẻ hướng dẫn hiện, banner pha 1 của boss 38 / 51 / 52 nằm ngay bên dưới, chồng chữ | Banner pha chỉ vẽ khi màn đã chạy (`ctx.time > 0`), sau đó hiện trọn 1,1 s | `src/levels/38-boss-gauntlet`, `51-gate-guard`, `52-magic-show` |
+| Mọi màn | Thẻ hướng dẫn mờ dần 0,5 s (`ease-in`), còn che vùng chơi khi màn đã bắt đầu | 0,22 s `ease-out` | `src/styles.css` |
+
+Quét lại 52 màn × (thua, thử lại, thắng) ở 320×568, 360×640, 390×844: 0 vấn đề, 0 lỗi console, thử lại ≤ 252 ms. Các thẻ menu, Thử Thách Mỗi Ngày, WelcomeBack, nhận kèo, chọn màn ở 320×568: mọi nút trong màn hình.
+
+## Cập nhật nội dung v1.2: màn 53–56
+
+Bốn màn mới nối sau boss 52. Mỗi màn có đúng một cú lừa, tín hiệu thật luôn hiển thị; 15–18 s; nút chính ở nửa dưới màn hình.
+
+| Màn | Cơ chế | Cú lừa | Tín hiệu thật | Thua sát nút (`nearMiss`) |
+|---|---|---|---|---|
+| **53 · Ví Rỗng Nút Thanh Toán** (16 s, troll-ui) | Ví 50k, trà sữa 42k, 4 khoản phí tick sẵn (tổng 71k). Bỏ tick cho vừa ví rồi "THANH TOÁN" | Lần đầu giỏ vừa ví, 0,8 s sau shop **tự tick lại "Bảo hiểm trà sữa"** (+9k, chỉ một lần) và báo "✨ Đã thêm lại Bảo hiểm cho bạn!". Nút mồi "HỦY ĐỂ TIẾT KIỆM 💸" | Dòng TỔNG đỏ ❌ / xanh ✅ so với ví | Trả tiền ngay sau lần tự tick lại ("😱 Vừa nãy còn đủ tiền mà!"), hoặc hết giờ khi giỏ đã vừa |
+| **54 · Đèn Giao Thông Đổi Ý** (18 s, timing) | Qua 2 ngã tư, bấm "ĐI! 🚶" khi đèn xanh | Từ lần đỏ thứ 2, đèn **nháy xanh 0,35 s** khi số đếm ngược còn > 0 | Số đếm ngược về 0 + hình người đi bộ 🚶; nút chỉ xanh khi đèn xanh thật | Bấm đỏ sớm < 0,45 s, hoặc dính đèn giả ở ngã tư cuối |
+| **55 · Gõ Mã Xác Thực** (15 s, misdirection) | Gõ OTP 4 số trên bàn phím cố định | Sau số thứ 2 (hoặc 3 s), tin **"🎁 KHUYẾN MÃI" đè lên trên** với mã trùng 3 số đầu, khác số cuối, kèm chip "📋 Dán mã" | Tên người gửi "🏦 NGÂN HÀNG"; tin thật vẫn ngay bên dưới | Sai đúng số cuối (gõ mã khuyến mãi hoặc lỡ tay) |
+| **56 · Phút Bù Giờ Căng Não** (16 s, timing, đồng hồ 90:00 → 93:00) | Giữ để nạp lực, thả trong vùng xanh (62–78 %) để gỡ hòa; mỗi cú hỏng tốn ~0,9 s | Khán đài hô **"SÚT ĐI!! 📣"** lúc lực còn yếu; thanh lực rực **"MAX 🔥"** khi quá tay | Vùng xanh trên thanh lực, cố định | Hết giờ ngay sau cú sút lệch vùng xanh ≤ 5 % ("Dội cột dọc!" / "Chạm tay thủ môn!") |
+
+**Công bằng:**
+- 54: chạm ngay lúc xanh vừa tắt (≤ 0,12 s) vẫn được qua; khóa 0,3 s sau khi qua nên chạm đúp không thành vượt đèn đỏ.
+- 55: bàn phím không bao giờ dịch chuyển; chip "Dán mã" cách bàn phím ≥ 90 px.
+- 56: chạm bị hệ thống hủy không tính là sút; nhả tay ngoài nút vẫn sút.
+- 53: nút mồi cách nút thanh toán ≥ 90 px.
+
+**Câu bào chữa:**
+- 4 họ tag mới `cart`, `light`, `otp`, `kick`, mỗi họ 5 câu riêng (có câu `close`), kèm mục "nghe khi…" (VI/EN).
+- Tag "bị lừa" (`bait_trap`, rung `trap_punish`): `cart.cancel`, `light.fake`, `otp.spam`, `otp.paste`.
+- 54 và 56 (cơ chế `timing`) thuộc nhóm `timing_rhythm`.
+
+**Gợi ý:** 3 câu cho mỗi màn, mở ở lần thua 3 / 6 / 10, từ mơ hồ đến rõ; thêm 3 câu thương hại và mức nới dễ (`balance.ts`).
+
+**Test:** [tests/levels-v12.test.ts](tests/levels-v12.test.ts) (163 test, mỗi kịch bản chạy với 5 seed). `registry.test.ts` tự chạy các kiểm tra chung (thứ tự, cân bằng, câu bào chữa, gợi ý, chơi lại không rò rỉ) cho cả 53–56. Quét trên Chrome ở 320×568, 360×640, 390×844: 0 vấn đề, 0 lỗi console. Toàn dự án **2058 test**.
+
 ## Test tự động (Vitest)
 
 ```bash

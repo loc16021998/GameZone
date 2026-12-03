@@ -616,6 +616,43 @@ export const BALANCE: Record<string, LevelBalance> = {
       en: ['This magician fools the audience and you too.', 'Whatever shouts is fake: the corner star, the rabbit, the ring are real.', 'A gold cup before the box opens is a fake. Just watch the ring.'],
     },
   },
+  // ================================================================== content update v1.2 (53–56)
+  '53-sneaky-cart': {
+    timeLimit: 16,
+    tune: { BALANCE: 50, BASE: 42, F0: 3, F1: 12, F2: 9, F3: 5, RETICK: 0.8 },
+    mercy: { RETICK: 0.5 },
+    pity: {
+      vi: ['Shop này chăm khách kỹ quá, kỹ tới mức móc ví.', 'Nhìn dòng tổng, đừng nhìn nút xanh.', 'Bảo hiểm trà sữa sẽ quay lại đúng một lần. Gạt nó thêm lần nữa.'],
+      en: ['This shop cares so much it reaches into your wallet.', 'Read the total, not the green button.', 'The insurance comes back exactly once. Untick it again.'],
+    },
+  },
+  '54-light-change': {
+    timeLimit: 18,
+    tune: { ROUNDS: 2, RED_1: 2.6, RED_N: 2.2, GREEN_T: 1.2, FAKE_AT: 1.1, FAKE_T: 0.35, GRACE: 0.12, LOCK: 0.3, NEAR_EARLY: 0.45 },
+    mercy: { GREEN_T: 0.2, FAKE_T: -0.2 },
+    pity: {
+      vi: ['Cột đèn này có tâm trạng thất thường.', 'Không có người đi bộ 🚶 thì chưa phải xanh.', 'Đếm cùng con số: 3… 2… 1… 0 rồi mới đi.'],
+      en: ['This traffic light is moody.', 'No walking man 🚶, no green.', 'Count with it: 3… 2… 1… 0, then go.'],
+    },
+  },
+  '55-otp-code': {
+    timeLimit: 15,
+    tune: { SPAM_AT: 3 },
+    mercy: { SPAM_AT: 0.2 },
+    pity: {
+      vi: ['Tin rác luôn biết lúc nào bạn bận nhất.', 'Tin của NGÂN HÀNG nằm ngay dưới tin khuyến mãi.', 'Số cuối của mã thật khác mã rác. Gõ tay, đừng dán.'],
+      en: ['Spam always knows when you are busiest.', 'The BANK text sits right under the promo.', 'The last digit differs. Type it, don\'t paste.'],
+    },
+  },
+  '56-stoppage-shot': {
+    timeLimit: 16,
+    tune: { CHARGE: 1.2, BAND_LO: 0.62, BAND_HI: 0.78, NEAR: 0.05, RESET_T: 0.9 },
+    mercy: { CHARGE: 0.12, RESET_T: -0.15 },
+    pity: {
+      vi: ['Khán đài này chưa từng ghi bàn nào.', 'Bỏ qua tiếng hét, nhìn thanh lực thôi.', 'Vừa chạm vùng xanh là thả, đừng đợi MAX.'],
+      en: ['These stands have never scored a goal.', 'Tune out the shouting, watch the bar.', 'Let go the moment it hits green, never wait for MAX.'],
+    },
+  },
 };
 
 /** Apply mercy for a pity level: value × (1 + mercy × pity), never below 5 % of the base. */

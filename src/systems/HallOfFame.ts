@@ -38,7 +38,7 @@ export const HALL: Record<HallCat, CatDef> = {
 export const HALL_CATS = Object.keys(HALL) as HallCat[];
 
 /** Loss tags that mean "fell for a fake / decoy / misdirection". */
-export const FOOLED_TAG = /^(trick|misdirect|patience|mixed\.fake|tug\.fake|hook\.(early|bait)|door\.push|ad\.grow|boss\.double|elevator\.(81|close)|battery\.ok|photo\.flash|text\.autocorrect|final\.cancel|bell\.fake|pay\.cancel|alarm\.snooze|food\.late|gauntlet\.p1\.wrongway|gauntlet\.p2\.(plus|agree)|gauntlet\.p4\.cancel|paradox\.quit|finale\.(yes|no|error)|wake\.snooze|lift\.bonk|order\.(panic|overpay)|wink\.bait|steady\.bait|think\.bait|guard\.p2\.bait|magic\.(p1\.label|p2\.fake|p3\.fakewin))/;
+export const FOOLED_TAG = /^(trick|misdirect|patience|mixed\.fake|tug\.fake|hook\.(early|bait)|door\.push|ad\.grow|boss\.double|elevator\.(81|close)|battery\.ok|photo\.flash|text\.autocorrect|final\.cancel|bell\.fake|pay\.cancel|alarm\.snooze|food\.late|gauntlet\.p1\.wrongway|gauntlet\.p2\.(plus|agree)|gauntlet\.p4\.cancel|paradox\.quit|finale\.(yes|no|error)|wake\.snooze|lift\.bonk|order\.(panic|overpay)|wink\.bait|steady\.bait|think\.bait|guard\.p2\.bait|magic\.(p1\.label|p2\.fake|p3\.fakewin)|cart\.cancel|light\.fake|otp\.(spam|paste))/;
 
 export interface HallRecord {
   value: number;
