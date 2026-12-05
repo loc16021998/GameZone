@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { canSkipIntro, INTRO_MAX, INTRO_MIN, INTRO_QUICK, INTRO_SKIP_AFTER, introSeconds } from '../src/core/introTiming';
 import { setLang } from '../src/i18n';
 import { levelRegistry } from '../src/levels/LevelRegistry';
-import { Hud } from '../src/ui/Hud';
+import { Hud, HUD_LONG } from '../src/ui/Hud';
 
 describe('introSeconds', () => {
   it('first entry: 2 s minimum, grows with the text, capped at 3.2 s', () => {
@@ -36,16 +36,26 @@ describe('introSeconds', () => {
 });
 
 describe('Hud banner', () => {
-  it('first entry: the instruction + "👆 Chạm để bắt đầu"; a retry: the instruction only', () => {
+  it('first entry: the FULL level title, the instruction, "👆 Chạm để bắt đầu"; a retry: the instruction only', () => {
     setLang('vi');
     const layer = document.createElement('div');
     const hud = new Hud(layer, () => {}, () => {});
     hud.show('Màn 1', 'Nút Nhút Nhát', 'Bấm vào nút!', false);
     const banner = layer.querySelector('.banner')!;
-    expect(banner.firstChild?.textContent).toBe('Bấm vào nút!');
-    expect(banner.querySelector('.banner-tap')?.textContent).toBe('👆 Chạm để bắt đầu');
+    expect([...banner.childNodes].map((n) => n.textContent)).toEqual(['Nút Nhút Nhát', 'Bấm vào nút!', '👆 Chạm để bắt đầu']);
+    expect(banner.querySelector('.banner-title')?.textContent).toBe('Nút Nhút Nhát');
     hud.show('Màn 1', 'Nút Nhút Nhát', 'Bấm vào nút!', true);
     expect(banner.textContent).toBe('Bấm vào nút!');
-    expect(banner.querySelector('.banner-tap')).toBeNull();
+    expect(banner.querySelector('.banner-tap, .banner-title')).toBeNull();
+  });
+  it('the HUD title: long ones ("Màn 28 · Giơ Tay Xin Đi Vệ Sinh…") get the smaller font, short ones keep the normal size', () => {
+    const layer = document.createElement('div');
+    const hud = new Hud(layer, () => {}, () => {});
+    const title = () => layer.querySelector('.hud-title')!;
+    hud.show('Màn 28', 'Giơ Tay Xin Đi Vệ Sinh Đúng Lúc Cô Đang Giảng Hay', 'x', false);
+    expect(title().classList.contains('long')).toBe(true);
+    hud.show('Màn 1', 'Nút Nhút Nhát', 'x', false);
+    expect(title().classList.contains('long')).toBe(false);
+    expect(HUD_LONG).toBeGreaterThan('Màn 1 · Nút Nhút Nhát'.length);
   });
 });

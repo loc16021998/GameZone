@@ -2,6 +2,13 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
+## Chưa phát hành
+
+### 🛠️ Rà soát giao diện
+- **Tên màn dài hết bị cắt mất:** thẻ hướng dẫn đầu màn hiện tên màn đầy đủ. Thanh trên cùng dùng chữ nhỏ hơn một chút cho tên dài nên hiện được nhiều chữ hơn.
+- **Nút "📅 Hôm nay" ở màn chọn màn đọc được rồi** (trước đây chữ vàng trên nền vàng).
+- **Nút phụ to hơn cho ngón cái trên máy màn nhỏ:** "‹ Quay lại", tab Tủ đồ, các nút "Danh hiệu / Sổ bào chữa / Hôm nay", 📸 / 📋 / ⚔️, "Tủ đồ", "Cài vào màn hình chính". Vùng chạm của VI/EN và "Có mã thách đấu?" cũng rộng hơn.
+
 ## [1.2.0] - 2026-12-03 · "Thua tiếp, nhưng ở chỗ mới"
 
 ### 🆕 4 màn mới (53–56)

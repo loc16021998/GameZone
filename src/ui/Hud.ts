@@ -1,6 +1,9 @@
 import { ui } from '../i18n';
 import { el, onTap, tree } from './dom';
 
+/** HUD titles this long ("Màn 28 · …") get the smaller font */
+export const HUD_LONG = 34;
+
 /** Top bar during play (exit, title, time bar) + the instruction banner shown at level start. */
 export class Hud {
   private root = el('div', 'hud hidden');
@@ -31,8 +34,15 @@ export class Hud {
   show(label: string, title: string, instruction: string, quick: boolean) {
     this.root.classList.remove('hidden');
     this.title.textContent = `${label} · ${title}`;
-    // the instruction + (first entry only) a small "tap to start" that fades in once a tap can skip
-    this.banner.replaceChildren(document.createTextNode(instruction), ...(quick ? [] : [el('small', 'banner-tap', ui().tapToStart)]));
+    // long titles: a slightly smaller HUD font (one line only: a 2nd line would push the HUD into the play area)
+    this.title.classList.toggle('long', this.title.textContent.length >= HUD_LONG);
+    // first entry: the FULL level title (the HUD may cut it with "…"), the instruction, a "tap to start" that fades in
+    // once a tap can skip; a quick retry: the instruction only
+    this.banner.replaceChildren(
+      ...(quick ? [] : [el('small', 'banner-title', title)]),
+      document.createTextNode(instruction),
+      ...(quick ? [] : [el('small', 'banner-tap', ui().tapToStart)]),
+    );
     this.banner.classList.remove('hidden', 'out');
     this.banner.classList.toggle('quick', quick);
     // restart the CSS animation
