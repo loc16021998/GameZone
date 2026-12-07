@@ -14,6 +14,22 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.3.0',
+    date: '2026-12-07',
+    text: {
+      vi: [
+        '🆕 v1.3 · Thử thách ngày biết nói chuyện!',
+        '📅 Lời chào theo chuỗi ngày của bạn',
+        '😤 Thua thì bị trêu, qua thì được khen',
+      ],
+      en: [
+        '🆕 v1.3 · The daily challenge talks now!',
+        '📅 A greeting for your streak day',
+        '😤 Teased when you lose, cheered when you win',
+      ],
+    },
+  },
+  {
     version: '1.2.1',
     date: '2026-12-07',
     text: {

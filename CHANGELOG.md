@@ -2,7 +2,7 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
-## Chưa phát hành
+## [1.3.0] - 2026-12-07 · "Thử thách ngày biết nói chuyện"
 
 ### 📅 Thử Thách Hôm Nay biết nói chuyện
 - **Mở thử thách:** một câu chào theo ngày của chuỗi (ngày 1 / 2–3 / 4–7 / 8+), ví dụ "Ngày thứ 4 của chuỗi 'báo' đều đặn—hôm nay nhớ nhìn kỹ trước khi bấm nhé!".
