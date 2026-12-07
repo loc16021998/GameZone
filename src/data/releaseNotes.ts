@@ -14,6 +14,22 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.2.1',
+    date: '2026-12-07',
+    text: {
+      vi: [
+        '🆕 v1.2.1 · Gợi ý đã chịu xuất hiện!',
+        '💡 Thua 3 lần là có gợi ý (boss: 2 lần)',
+        '🔊 Hết chồng nhạc · nút to · link có ảnh',
+      ],
+      en: [
+        '🆕 v1.2.1 · Hints finally show up!',
+        '💡 A hint after 3 fails (bosses: 2)',
+        '🔊 No doubled jingle · bigger buttons',
+      ],
+    },
+  },
+  {
     version: '1.2.0',
     date: '2026-12-03',
     text: {
