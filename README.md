@@ -10,6 +10,12 @@ Khi phát hành bản mới:
 
 `tests/whats-new.test.ts` báo lỗi nếu 4 chỗ này lệch phiên bản.
 
+**Xem trước link (Facebook / Zalo / Messenger):**
+- Thẻ Open Graph / Twitter nằm trong `index.html`; lúc build, [src/config/site.ts](src/config/site.ts) điền vào đó địa chỉ tuyệt đối và số màn (đếm từ `src/levels`).
+- Địa chỉ công khai mặc định là `https://loc16021998.github.io/GameZone/`. Host ở chỗ khác thì build bằng `SITE_URL=https://địa-chỉ-của-bạn/ npm run build`.
+- Ảnh xem trước: `public/og-image.png` (1200×630). Tạo lại từ `scripts/og-image.html`.
+- `tests/share-meta.test.ts` kiểm thẻ meta, ảnh và link trong mọi tin nhắn chia sẻ.
+
 Công nghệ: **Vite + TypeScript**, Canvas 2D kết hợp lớp DOM. Không dùng engine, không có file ảnh/âm thanh:
 nhân vật được vẽ bằng code, âm thanh tổng hợp bằng WebAudio. Bản build khoảng 25 KB (gzip).
 

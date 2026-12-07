@@ -6,6 +6,7 @@ import type { Excuse } from '../data/excuses';
 import { ALL_EXCUSES } from '../data/excuseBank';
 import { fmt, ui, type Lang } from '../i18n';
 import { ExcuseDex, excuseId, type Rating } from './ExcuseDex';
+import { gameUrl } from './challenge-codec';
 
 /** Bad-luck ("độ nhọ") scale, from the number of fails on a level. */
 export type NhoLevel = 0 | 1 | 2 | 3 | 4;
@@ -77,9 +78,10 @@ export function reportText(r: LevelReport): string {
     `🏅 ${u.baoLabel}: ${u.baoTitles[r.bao]}`,
     ...(r.moments.length ? ['', u.momTitle, ...r.moments.slice(0, 4).map((m) => `• ${m}`), ''] : []),
     fmt(u.challengeCode, { code: r.challenge.code }),
+    // the link alone on its line: tappable in every chat app (the dare link if there is one, else the game)
+    (r.challenge.link || gameUrl()) ? `👉 ${r.challenge.link || gameUrl()}` : null,
     u.hashtag,
   ];
-  if (location.protocol === 'https:') lines.push(location.origin + location.pathname);
   // keep the intentional blank lines around the moments block, drop the missing optional ones
   return lines.filter((l) => l !== null).join('\n');
 }

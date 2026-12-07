@@ -165,6 +165,8 @@ export interface DayShareInput {
   day: DaySummary;
   /** "01/12" or "12/01" */
   dateLabel: string;
+  /** the link that opens today's challenge (challenge-codec.dailyUrl) */
+  link?: string;
   streak: number;
   /** the worst excuse in the player's language, if any */
   excuse: string | null;
@@ -180,6 +182,7 @@ export function buildDaySharePayload(i: DayShareInput, u: UiStrings): SharePaylo
     d.daily.cleared ? fmt(u.duShareDaily, { a: d.daily.attemptsToClear }) : null,
     i.streak > 0 ? fmt(u.dailyStreak, { n: i.streak }) : null,
     i.excuse ? `😤 “${i.excuse.length > 110 ? `${i.excuse.slice(0, 109)}…` : i.excuse}”` : null,
+    i.link ? fmt(u.duShareLink, { link: i.link }) : null,
     u.hashtag,
   ];
   return { title: u.gameTitle, text: lines.filter((l): l is string => !!l).join('\n') };

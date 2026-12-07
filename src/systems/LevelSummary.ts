@@ -12,6 +12,7 @@
  */
 import { fmt, ui } from '../i18n';
 import type { UiStrings } from '../i18n/ui';
+import { gameUrl } from './challenge-codec';
 
 export type SummaryOutcome = 'win' | 'fail' | 'near';
 
@@ -65,7 +66,7 @@ export interface SharePayload {
  *   ⚔️ Mã thách đấu: 7K2QX · Dám thử không? 👉 https://…
  *   #BinhTinhNaoCauBe
  */
-export function buildSharePayload(s: LevelSummary, u: UiStrings = ui()): SharePayload {
+export function buildSharePayload(s: LevelSummary, u: UiStrings = ui(), link: string = gameUrl()): SharePayload {
   const head = `${OUTCOME_ICON[s.outcome]} ${fmt(u.level, { n: s.levelNo })} · ${s.levelTitle}`;
   const result =
     s.outcome === 'win'
@@ -78,7 +79,7 @@ export function buildSharePayload(s: LevelSummary, u: UiStrings = ui()): SharePa
     `${head}: ${result}`,
     s.title ? `🏅 ${fmt(u.shTitle, { t: `${s.title.icon} ${s.title.name}` })}${s.newTitle ? ` ${u.shTitleNew}` : ''}` : null,
     s.excuse ? `😤 “${clip(s.excuse)}”` : null,
-    s.challenge ? `⚔️ ${fmt(u.challengeCode, { code: s.challenge.code })} · ${fmt(u.shDare, { link: s.challenge.link })}` : null,
+    s.challenge ? `⚔️ ${fmt(u.challengeCode, { code: s.challenge.code })} · ${fmt(u.shDare, { link: s.challenge.link })}` : link ? fmt(u.shPlay, { link }) : null,
     u.hashtag,
   ];
   return { title: u.gameTitle, text: lines.filter((l): l is string => !!l).join('\n') };

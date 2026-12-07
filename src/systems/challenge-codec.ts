@@ -55,6 +55,16 @@ export function challengeUrl(p: ChallengePayload, base = defaultBase()): string 
   return `${base}?${encodeChallengePayload(p).query}`;
 }
 
+/** The game's own address (origin + path, no query / hash): the link every share message ends with. */
+export function gameUrl(base = defaultBase()): string {
+  return base;
+}
+
+/** Opens today's Daily Troll Challenge directly (BootRoute: ?daily). */
+export function dailyUrl(base = defaultBase()): string {
+  return `${base}?daily=1`;
+}
+
 function defaultBase(): string {
   try {
     return `${location.origin}${location.pathname}`;

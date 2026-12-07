@@ -4,6 +4,10 @@ Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người 
 
 ## Chưa phát hành
 
+### 🔗 Chia sẻ link đẹp hơn
+- **Dán link game vào Facebook / Zalo / Messenger giờ có thẻ xem trước:** ảnh 1200×630, tên game, mô tả "56 màn chơi 15 giây…". Trước đây không có ảnh, mô tả còn ghi "40 màn".
+- **Tin nhắn chia sẻ nào cũng có link:** "Độ nhọ hôm nay" có link mở thẳng thử thách hôm nay; phiếu kết quả và bản tóm tắt không kèm lời thách cũng có link vào game.
+
 ### 🛠️ Rà soát giao diện
 - **Tên màn dài hết bị cắt mất:** thẻ hướng dẫn đầu màn hiện tên màn đầy đủ. Thanh trên cùng dùng chữ nhỏ hơn một chút cho tên dài nên hiện được nhiều chữ hơn.
 - **Nút "📅 Hôm nay" ở màn chọn màn đọc được rồi** (trước đây chữ vàng trên nền vàng).

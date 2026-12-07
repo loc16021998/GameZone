@@ -73,11 +73,14 @@ describe('buildSharePayload', () => {
     expect(buildSharePayload(S({ newTitle: true }), UI_VI).text).toContain('(vừa mở khoá!)');
     expect(buildSharePayload(S({ newTitle: false }), UI_VI).text).not.toContain('vừa mở khoá');
   });
-  it('optional parts disappear cleanly (no title, no excuse, no challenge)', () => {
-    const { text } = buildSharePayload(S({ title: null, excuse: null, challenge: null }), UI_VI);
+  it('optional parts disappear cleanly (no title, no excuse, no challenge); without a dare the game link stays', () => {
+    const { text } = buildSharePayload(S({ title: null, excuse: null, challenge: null }), UI_VI, 'https://example.test/');
     expect(text).not.toMatch(/🏅|😤|⚔️/);
-    expect(text.split('\n')).toHaveLength(3);
+    // game, result, "🎮 Chơi thử 👉 link", hashtag: a friend can always open the game
+    expect(text.split('\n')).toEqual([`🧘 ${UI_VI.gameTitle}`, expect.stringMatching(/^💀 Màn 18/), '🎮 Chơi thử 👉 https://example.test/', UI_VI.hashtag]);
     expect(text).not.toMatch(/undefined|null|NaN|\{|\}/);
+    // no address known (e.g. a sandboxed page): the line is dropped, never "👉 " alone
+    expect(buildSharePayload(S({ title: null, excuse: null, challenge: null }), UI_VI, '').text.split('\n')).toHaveLength(3);
   });
   it('English', () => {
     const { text } = buildSharePayload(S({ outcome: 'near' }), UI_EN);

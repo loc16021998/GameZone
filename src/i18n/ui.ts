@@ -393,6 +393,7 @@ export const UI_VI = {
   duShareHead: '📅 Độ nhọ ngày {d}: {r}',
   duShareStats: '🎮 {a} lượt · 💀 {f} lần thua · 😱 {n} pha sát nút · 🪤 {t} lần dính bẫy',
   duShareDaily: '✅ Thử thách hôm nay: xong sau {a} lần',
+  duShareLink: '📅 Thử độ nhọ hôm nay 👉 {link}',
 
   // Phase 10: troll card, friend challenges, funny moments, share fallbacks
   trollKicker: 'THẺ BÁO THỦ',
@@ -633,6 +634,7 @@ export const UI_VI = {
   shTitle: 'Danh hiệu: {t}',
   shTitleNew: '(vừa mở khoá!)',
   shDare: 'Dám thử không? 👉 {link}',
+  shPlay: '🎮 Chơi thử 👉 {link}',
   copiedChallenge: 'Đã sao chép lời thách đấu!',
 };
 
@@ -1022,6 +1024,7 @@ export const UI_EN: UiStrings = {
   duShareHead: '📅 Bad luck on {d}: {r}',
   duShareStats: '🎮 {a} tries · 💀 {f} losses · 😱 {n} so close · 🪤 trapped {t}×',
   duShareDaily: "✅ Today's challenge: cleared after {a} tries",
+  duShareLink: "📅 Try today's luck 👉 {link}",
 
   trollKicker: 'TROLL CARD',
   baoTitles: ['😇 Saint of Calm', '🐣 Rookie Disaster', '🐥 Certified Disaster', '🦆 Regional Disaster', '🦚 National Disaster', '🐉 Legendary Disaster'],
@@ -1254,5 +1257,6 @@ export const UI_EN: UiStrings = {
   shTitle: 'Title: {t}',
   shTitleNew: '(just unlocked!)',
   shDare: 'Dare to try? 👉 {link}',
+  shPlay: '🎮 Play it 👉 {link}',
   copiedChallenge: 'Challenge copied!',
 };

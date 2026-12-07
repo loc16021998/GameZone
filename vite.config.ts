@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fillHead, normalizeSiteUrl, siteDescription } from './src/config/site';
 
 // Build stamp shown on the title screen + in the tester JSON: "v1.0.0 · 2026-12-03 09:00 UTC"
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+// Link previews (Open Graph) need the public address: `SITE_URL=https://… npm run build` (default: GitHub Pages)
+const SITE_URL = normalizeSiteUrl(process.env.SITE_URL);
+// the level count in the description / previews is counted, never typed: it can't go stale when levels are added
+const LEVEL_COUNT = readdirSync(new URL('./src/levels', import.meta.url)).filter((d) => /^\d{2}-/.test(d)).length;
+const DESC = siteDescription(LEVEL_COUNT);
 const stamp = `${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 
 // Brand colours, kept in sync with :root in src/styles.css and <meta name="theme-color"> in index.html
@@ -39,6 +45,8 @@ export default defineConfig({
     },
   },
   plugins: [
+    // index.html %TOKENS%: absolute og:url / og:image, the description with the real level count
+    { name: 'site-meta', transformIndexHtml: (html: string) => fillHead(html, { siteUrl: SITE_URL, levels: LEVEL_COUNT }) },
     VitePWA({
       // 'prompt' (not 'autoUpdate'): a new build waits until the player is somewhere safe (menu, level list…)
       // and is applied there (core/Updater.ts), instead of reloading the page in the middle of a level
@@ -48,7 +56,7 @@ export default defineConfig({
         id: './',
         name: 'Bình Tĩnh Nào, Cậu Bé!',
         short_name: 'Bình Tĩnh!',
-        description: 'Game hài "tưởng dễ mà không dễ": 40 màn chơi ngắn, lời bào chữa lầy lội. Looks easy. Isn\'t.',
+        description: `${DESC.vi} ${DESC.en}`,
         lang: 'vi',
         dir: 'ltr',
         start_url: './',

@@ -49,7 +49,7 @@ import { findExcuse } from '../systems/LevelReport';
 import { closeShareSheet, shareTextFlow } from '../ui/ShareSheet';
 import { ExcuseSystem, tierFor } from '../systems/ExcuseSystem';
 import { collectTitleStats, FINALE_LEVEL, TitleStore, TITLES } from '../systems/Titles';
-import { challengeOutcome, challengeUrl, fromParams, parseChallengeInput, resolveChallengeLevel, sanitizeExtras, type ChallengePayload } from '../systems/challenge-codec';
+import { challengeOutcome, challengeUrl, dailyUrl, fromParams, parseChallengeInput, resolveChallengeLevel, sanitizeExtras, type ChallengePayload } from '../systems/challenge-codec';
 import { FriendChallengeController } from '../systems/FriendChallengeController';
 import { buildSharePayload, outcomeOf, type LevelSummary } from '../systems/LevelSummary';
 import { buildDaySharePayload, unluckRank } from '../systems/DailyUnluck';
@@ -1589,7 +1589,7 @@ export class Game {
     const [, m, dd] = date.split('-');
     const lang = getLang();
     const ex = st.day.worst ? findExcuse(st.day.worst.ex) : undefined;
-    void summaryShareFlow(this.uiLayer, buildDaySharePayload({ day: st.day, dateLabel: lang === 'vi' ? `${dd}/${m}` : `${m}/${dd}`, streak: st.streak, excuse: ex ? ex[lang] : null }, ui()));
+    void summaryShareFlow(this.uiLayer, buildDaySharePayload({ day: st.day, dateLabel: lang === 'vi' ? `${dd}/${m}` : `${m}/${dd}`, streak: st.streak, excuse: ex ? ex[lang] : null, link: dailyUrl() }, ui()));
   }
 
   /** Apply (or clear) the daily troll rule at engine level: speed, mirror, dim. */
