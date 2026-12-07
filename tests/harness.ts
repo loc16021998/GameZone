@@ -137,7 +137,7 @@ export class Sim {
     this.input.reset();
     this.lm.start(this.def, this.opts.fails ?? 0, this.opts.pity ?? 0, {
       win: () => {
-        if (this.fsm.go('win', { time: this.lm.time, newBest: false })) this.feedback.cue('win_level');
+        if (this.fsm.go('win', { time: this.lm.time, newBest: false })) this.feedback.win(); // same call as Game.onLevelWin
       },
       lose: (reason) => {
         const closeness = reason.closeness ?? 0;

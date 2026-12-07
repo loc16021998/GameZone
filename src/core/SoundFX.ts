@@ -68,6 +68,9 @@ export class SoundFXEngine {
   private readonly AC: AudioCtor | null;
   /** the last sounds actually synthesized (newest last): debug overlay + tests */
   readonly history: Sfx[] = [];
+  /** when each sound was last synthesized (ms, performance clock): Feedback.win() uses it not to stack two fanfares */
+  private playedAt = new Map<Sfx, number>();
+  private clock: () => number = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
   /** sounds requested but not played (muted / locked / voice cap) */
   dropped = 0;
   private master: GainNode | null = null;
@@ -207,7 +210,22 @@ export class SoundFXEngine {
     }
     this.history.push(name);
     if (this.history.length > HISTORY) this.history.shift();
+    this.playedAt.set(name, this.clock());
     return true;
+  }
+
+  /** was one of `names` actually played (not dropped / muted) in the last `ms` milliseconds? */
+  playedWithin(names: readonly Sfx[], ms: number): boolean {
+    const now = this.clock();
+    return names.some((n) => {
+      const t = this.playedAt.get(n);
+      return t !== undefined && now - t < ms;
+    });
+  }
+
+  /** tests: drive the clock */
+  setClock(fn: () => number) {
+    this.clock = fn;
   }
 
   /** private PRNG: the audio engine never consumes gameplay randomness (Math.random stays the levels' own) */

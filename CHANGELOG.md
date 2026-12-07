@@ -4,6 +4,9 @@ Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người 
 
 ## Chưa phát hành
 
+### 🔊 Âm thanh
+- **Hết cảnh hai đoạn nhạc thắng vang chồng lên nhau** ở 12 màn (26, 27, 35, 38–42, 44, 45, 47, 56). Màn nào có nhạc qua màn riêng thì game chỉ rung, không phát thêm; màn 56 giờ là tiếng khán đài vỗ tay.
+
 ### 🔗 Chia sẻ link đẹp hơn
 - **Dán link game vào Facebook / Zalo / Messenger giờ có thẻ xem trước:** ảnh 1200×630, tên game, mô tả "56 màn chơi 15 giây…". Trước đây không có ảnh, mô tả còn ghi "40 màn".
 - **Tin nhắn chia sẻ nào cũng có link:** "Độ nhọ hôm nay" có link mở thẳng thử thách hôm nay; phiếu kết quả và bản tóm tắt không kèm lời thách cũng có link vào game.

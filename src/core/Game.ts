@@ -864,7 +864,7 @@ export class Game {
     this.attemptOpen = false;
     this.beginEnding({ kind: 'win', payload: { time, newBest, daily } });
     const at = focus ?? { x: this.r.W / 2, y: this.r.H / 2 };
-    this.feedback.cue('win_level');
+    this.feedback.win(); // win_level (silent if the level just played its own fanfare: no doubled jingle)
     this.fx.confetti(at.x, at.y);
     const nm = this.effects.nearMiss;
     const clutch = nm.enabled && nm.clutchWin && !def.surviveToWin && this.timer.fraction < nm.clutchFrac;

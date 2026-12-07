@@ -110,7 +110,8 @@ export default defineLevel<S, typeof TUNE>({
       shots++;
       if (p >= T.BAND_LO && p <= T.BAND_HI) {
         done = true;
-        audio.play('win');
+        // the crowd, not a 2nd victory jingle: the engine plays win_level itself (two jingles at once = mush)
+        audio.play('clap', { vol: 0.7 });
         fx.confetti(goalC.x, goalC.y);
         fx.text(W / 2, H * 0.5, s.goal, C.green, 24);
         return ctx.win(goalC);

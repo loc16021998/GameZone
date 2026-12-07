@@ -83,13 +83,19 @@ export function lossFeedback(reasonTag: string, near: boolean, fooled: boolean):
 
 const LOG = 60;
 
+/** A level that plays its own "level cleared" fanfare at the win (12 levels did): the engine's win_level then only
+ * vibrates. Both are the same C-E-G-C run, a few hundred ms apart = a smeared, doubled jingle. `clear` lasts ~0.9 s and
+ * some levels call win() up to 0.8 s after it. (`win` is not listed: only level 52 plays it, for its FAKE victory.) */
+export const LEVEL_FANFARES = ['clear'] as const;
+export const FANFARE_MS = 1000;
+
 export class Feedback {
   /** the last cues (newest last): tests + debug */
   readonly log: Cue[] = [];
   private lastAt = new Map<Cue, number>();
 
   constructor(
-    readonly audio: Pick<SoundFXEngine, 'play'>,
+    readonly audio: Pick<SoundFXEngine, 'play'> & Partial<Pick<SoundFXEngine, 'playedWithin'>>,
     readonly haptics: Pick<HapticEngine, 'fire'>,
     private readonly now: () => number = () => (typeof performance !== 'undefined' ? performance.now() : Date.now()),
   ) {}
@@ -107,6 +113,12 @@ export class Feedback {
   recently(name: Cue): boolean {
     const t = this.lastAt.get(name);
     return t !== undefined && this.now() - t < RECENT_CUE_MS;
+  }
+
+  /** The engine's win feedback: win_level, but silent (vibration only) if the level just played its own fanfare. */
+  win(): void {
+    const own = this.audio.playedWithin?.(LEVEL_FANFARES, FANFARE_MS) ?? false;
+    this.cue('win_level', own ? { sound: false } : {});
   }
 
   /** The engine's loss feedback (see lossFeedback). Returns the plan it played. */
