@@ -86,8 +86,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg}'],
-        // screenshots are only for the install sheet: don't make every player download them
-        globIgnores: ['**/screenshots/**'],
+        // screenshots are only for the install sheet, og-image.png only for link previews (Facebook / Zalo fetch it
+        // from the site): don't make every player download them into the offline cache
+        globIgnores: ['**/screenshots/**', '**/og-image.png'],
         cleanupOutdatedCaches: true,
         // the new service worker takes over only when the page asks for it (Updater.apply → SKIP_WAITING)
         clientsClaim: true,

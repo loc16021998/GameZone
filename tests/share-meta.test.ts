@@ -135,3 +135,11 @@ describe('share messages always carry a tappable, valid link', () => {
     linksOk(text);
   });
 });
+
+describe('the offline cache stays lean', () => {
+  it('og-image.png (link previews only) and the install screenshots are not precached by the service worker', () => {
+    const cfg = readFileSync('vite.config.ts', 'utf8');
+    expect(cfg).toMatch(/globIgnores: \[[^\]]*'\*\*\/og-image\.png'/);
+    expect(cfg).toMatch(/globIgnores: \[[^\]]*'\*\*\/screenshots\/\*\*'/);
+  });
+});
