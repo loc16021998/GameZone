@@ -281,7 +281,7 @@ export const PARADOX = '39-paradox-cup' as const;
 export const FINALE = '40-grand-finale' as const;
 export const PACK = [...PACK1, ...PACK2, BOSS, PARADOX, FINALE] as const;
 /** Levels AFTER the grand finale (which stays level 40): pack "Đời Thường" 41–45, pack 2 46–50 + the mini-boss 51 + the misdirection boss 52, content update v1.2 53–56. */
-export const EXTRA = ['41-alarm-swap', '42-queue-gap', '43-lift-wait', '44-quick-sign', '45-flash-checkout', '46-wink-shuffle', '47-steady-hold', '48-offbeat-countdown', '49-lane-switch', '50-thinking-button', '51-gate-guard', '52-magic-show', '53-sneaky-cart', '54-light-change', '55-otp-code', '56-stoppage-shot'] as const;
+export const EXTRA = ['41-alarm-swap', '42-queue-gap', '43-lift-wait', '44-quick-sign', '45-flash-checkout', '46-wink-shuffle', '47-steady-hold', '48-offbeat-countdown', '49-lane-switch', '50-thinking-button', '51-gate-guard', '52-magic-show', '53-sneaky-cart', '54-light-change', '55-otp-code', '56-stoppage-shot', '57-typing-dots', '58-short-change', '59-puddle-dodge', '60-queue-number'] as const;
 /** Excuse tag family of each extra-pack level. */
 export const EXTRA_FAMILY: Record<(typeof EXTRA)[number], string> = {
   '41-alarm-swap': 'wake',
@@ -300,6 +300,10 @@ export const EXTRA_FAMILY: Record<(typeof EXTRA)[number], string> = {
   '54-light-change': 'light',
   '55-otp-code': 'otp',
   '56-stoppage-shot': 'kick',
+  '57-typing-dots': 'typing',
+  '58-short-change': 'change',
+  '59-puddle-dodge': 'puddle',
+  '60-queue-number': 'ticket',
 };
 /** Each level's excuse tag family ("door" covers "door.push", "door.slow"…). */
 export const FAMILY: Record<(typeof PACK)[number], string> = {

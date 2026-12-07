@@ -143,3 +143,10 @@ describe('the offline cache stays lean', () => {
     expect(cfg).toMatch(/globIgnores: \[[^\]]*'\*\*\/screenshots\/\*\*'/);
   });
 });
+
+describe('the preview picture says the real level count', () => {
+  it('scripts/og-image.html (what public/og-image.png is rendered from) names the current number of levels', () => {
+    const tpl = readFileSync('scripts/og-image.html', 'utf8');
+    expect(tpl, 'update the chip, re-render public/og-image.png').toContain(`${levelRegistry.count} màn`);
+  });
+});

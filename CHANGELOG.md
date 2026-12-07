@@ -2,6 +2,14 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
+## Chưa phát hành
+
+### 🆕 4 màn mới (57–60)
+- **💌 Đang Soạn Tin….** Crush đang soạn, ba chấm tắt như đã xong… rồi lại hiện tiếp. Chỉ gửi khi tin nhắn đã tới.
+- **💵 Cô Ơi Thối Thiếu.** Cô bán hàng cười tươi "Đủ rồi nha!" lúc còn thiếu đúng 5k. Nhìn máy tính tiền, đừng nhìn nụ cười.
+- **🌧️ Né Vũng Nước Mưa.** Lá khô thì cứ chạy qua, nhưng đống lá có vòng gợn nước là vũng nước bị che.
+- **🎫 Bốc Số Chờ Gọi.** Quầy B gọi đúng số của bạn trước, cũng ting-tong y hệt. Vé của bạn là quầy A.
+
 ## [1.3.0] - 2026-12-07 · "Thử thách ngày biết nói chuyện"
 
 ### 📅 Thử Thách Hôm Nay biết nói chuyện

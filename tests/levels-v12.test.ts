@@ -42,7 +42,7 @@ describe('v1.2 levels 53–56', () => {
   it('registered in order right after the boss 52 (play positions 53–56), 15–18 s, valid metadata', () => {
     const ids = levelRegistry.ids();
     expect(ids.slice(51, 56)).toEqual(['52-magic-show', ...V12]);
-    expect(EXTRA.slice(-4)).toEqual([...V12]);
+    expect(EXTRA.slice(EXTRA.indexOf('53-sneaky-cart'), EXTRA.indexOf('53-sneaky-cart') + 4)).toEqual([...V12]);
     expect(V12.map((id) => def(id).mechanic)).toEqual(['troll-ui', 'timing', 'misdirection', 'timing']);
     for (const id of V12) {
       expect(levelRegistry.indexOf(id) + 1, id).toBe(Number(id.slice(0, 2)));

@@ -653,6 +653,43 @@ export const BALANCE: Record<string, LevelBalance> = {
       en: ['These stands have never scored a goal.', 'Tune out the shouting, watch the bar.', 'Let go the moment it hits green, never wait for MAX.'],
     },
   },
+  // ================================================================== content update (57–60)
+  '57-typing-dots': {
+    timeLimit: 18,
+    tune: { ROUNDS: 2, TYPE_MIN: 1.6, TYPE_MAX: 2.4, FAKE_AT: 1.0, FAKE_T: 0.8, AFTER_FAKE: 1.1, REPLY_T: 3.0, NEAR_T: 0.35 },
+    mercy: { REPLY_T: 0.2, FAKE_T: -0.2 },
+    pity: {
+      vi: ['Crush soạn tin lâu vì đang cân nhắc từng chữ đấy.', 'Ba chấm tắt chưa chắc đã xong. Đợi bong bóng tin hiện ra.', 'Nút chuyển hồng mới gửi. Lúc xám thì cứ ngồi im.'],
+      en: ['Your crush is choosing every word carefully.', "Dots stopping isn't done. Wait for the bubble.", 'Send only when the button turns pink. Grey means sit tight.'],
+    },
+  },
+  '58-short-change': {
+    timeLimit: 16,
+    tune: { NOTE_T: 0.6, FAKE_T: 0.9, TAKE_T: 2.5, START_T: 0.8 },
+    mercy: { TAKE_T: 0.2, NOTE_T: 0.1 },
+    pity: {
+      vi: ['Cô bán hàng cười tươi nhất lúc thối thiếu.', 'Nhìn máy tính tiền, đừng nhìn nụ cười.', '"Đủ rồi nha" lúc còn thiếu 5k. Đợi thêm một tờ.'],
+      en: ['The cashier smiles brightest when she short-changes you.', 'Watch the till, not the smile.', '"That\'s all" comes 5k short. Wait for one more note.'],
+    },
+  },
+  '59-puddle-dodge': {
+    timeLimit: 18,
+    tune: { ROWS: 10, ROW_T: 1.05, FALL_T: 1.6, HIDDEN_FROM: 5 },
+    mercy: { ROW_T: 0.15, FALL_T: 0.15 },
+    pity: {
+      vi: ['Đôi giày này mới mua hôm qua đấy.', 'Lá khô cứ chạy qua, lá có gợn nước thì né.', 'Vòng gợn quanh đống lá là có vũng nước bên dưới.'],
+      en: ['These shoes are brand new, by the way.', 'Run through dry leaves, avoid rippling ones.', 'Ripples around leaves mean a puddle underneath.'],
+    },
+  },
+  '60-queue-number': {
+    timeLimit: 20,
+    tune: { CALL_T: 1.3, BEFORE: 5, B_AT: 2, GRACE: 0.15 },
+    mercy: { CALL_T: 0.15, GRACE: 0.5 },
+    pity: {
+      vi: ['Ngân hàng nào cũng có hai quầy kêu y như nhau.', 'Vé màu xanh, quầy A cũng màu xanh.', 'Quầy cam gọi số bạn trước. Đợi màn hình xanh.'],
+      en: ['Every bank has two desks that chime the same.', 'Blue ticket, blue desk A.', 'The orange desk calls your number first. Wait for blue.'],
+    },
+  },
 };
 
 /** Apply mercy for a pity level: value × (1 + mercy × pity), never below 5 % of the base. */
