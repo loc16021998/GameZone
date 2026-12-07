@@ -14,6 +14,22 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.5.0',
+    date: '2026-12-07',
+    text: {
+      vi: [
+        '🆕 v1.5 · Ở nhà cũng không yên!',
+        '🎒 Khóa cặp · 🗺️ Về nhà · 🍜 Mì · 🍭 Ăn vặt',
+        '🎮 Giờ đã có tổng cộng 64 màn',
+      ],
+      en: [
+        '🆕 v1.5 · No peace even at home!',
+        '🎒 Zipper · 🗺️ Way home · 🍜 Noodles · 🍭 Snacks',
+        '🎮 64 levels in total now',
+      ],
+    },
+  },
+  {
     version: '1.4.0',
     date: '2026-12-07',
     text: {
