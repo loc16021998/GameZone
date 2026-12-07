@@ -49,7 +49,7 @@ export default defineLevel<S, typeof TUNE>({
       hints: [
         'Gió có thể đổi chiều. Để ý cái ống gió và con diều.',
         'Khi diều lộn ngược thì điều khiển cũng ngược: giữ = diều xuống.',
-        'Nhấp nhả ngắn thay vì giữ lâu. Sau khi gió đổi, làm ngược lại. 5 giây cuối vùng xanh hẹp, nhấp thật nhẹ.',
+        'Nhấp nhả ngắn. Gió đổi thì làm ngược lại. 5 giây cuối vùng xanh hẹp: nhấp thật nhẹ.',
       ],
       flip: 'GIÓ ĐỔI CHIỀU!',
       holdUp: 'giữ = lên ⬆',

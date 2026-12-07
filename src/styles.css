@@ -793,6 +793,9 @@ button { touch-action: manipulation; }
   animation: pity-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both;
 }
 .card .pity b { display: block; font-size: 12px; color: #d9467a; margin-bottom: 2px; }
+/* the level's progressive hint (shares the pity box): the clue itself reads first */
+.card .pity.hinted { background: #fff6d6; border-color: #e0b23a; }
+.card .pity.hinted span { font-weight: 800; }
 @keyframes pity-in { from { transform: scale(0.7) rotate(-2deg); opacity: 0; } }
 /* Retry is visibly "not ready yet" during the short lock, then pops ready */
 .btn-retry.locked { opacity: 0.55; filter: saturate(0.6); animation: none; }

@@ -87,8 +87,8 @@ export default defineLevel<S, typeof TUNE>({
       instruction: '4 pha, mỗi pha đổi luật. Đọc kỹ từng pha!',
       hints: [
         'Mỗi pha lừa một kiểu khác nhau: đừng mang thói quen pha trước sang pha sau.',
-        'Pha 1: cái tay nắm là cần gạt, vuốt NGANG. Pha 2: chạm lúc nó còn là dấu X, hoặc dòng "bỏ qua".',
-        'Pha 3: mắt MỞ thì đi, mắt NHẮM thì đứng im. Pha 4: đợi chữ "NỘP BÀI" quay lại hẳn rồi mới chạm.',
+        'Pha 1: tay nắm là cần gạt, vuốt NGANG. Pha 2: chạm lúc nó còn là dấu X, hoặc dòng "bỏ qua".',
+        'Pha 3: mắt MỞ thì đi, NHẮM thì đứng im. Pha 4: đợi "NỘP BÀI" quay lại hẳn rồi mới chạm.',
       ],
       phases: ['Cánh Cửa Đảo Chiều', 'Nút Đóng & Độ Trễ', 'Ánh Mắt Xuyên Tường', 'Nút Chốt 99.9%'],
       phaseTag: 'PHA {n}/4',

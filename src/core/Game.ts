@@ -47,7 +47,7 @@ import { DebugFlag, DebugOverlay } from '../ui/DebugOverlay';
 import { awayParts, evaluateWelcome, pickWelcomeLine, streakMood, welcomeAction, WelcomeStore, type DailyView } from '../systems/WelcomeBack';
 import { findExcuse } from '../systems/LevelReport';
 import { closeShareSheet, shareTextFlow } from '../ui/ShareSheet';
-import { ExcuseSystem, tierFor } from '../systems/ExcuseSystem';
+import { ExcuseSystem, hintFor, hintThresholds, tierFor } from '../systems/ExcuseSystem';
 import { collectTitleStats, FINALE_LEVEL, TitleStore, TITLES } from '../systems/Titles';
 import { challengeOutcome, challengeUrl, dailyUrl, fromParams, parseChallengeInput, resolveChallengeLevel, sanitizeExtras, type ChallengePayload } from '../systems/challenge-codec';
 import { FriendChallengeController } from '../systems/FriendChallengeController';
@@ -915,8 +915,13 @@ export class Game {
     }
     const failFx = this.mode === 'hook' ? null : this.locker.equipped('fail');
     const faceMood = this.mode === 'hook' ? null : this.locker.equipped('face').mood;
-    const pity = this.mode === 'normal' ? this.pityLine(def.pity?.[getLang()]) : null;
-    const pityShown = !!pity;
+    const kidPity = this.mode === 'normal' ? this.pityLine(def.pity?.[getLang()]) : null;
+    // the level's progressive hint (3 / 6 / 10 fails, bosses 2 / 4 / 7): it shares the pity box (the card keeps at most
+    // 2 extra blocks), the kid's pity title on top when there is one
+    const hint = this.mode === 'normal' ? hintFor(def.strings[getLang()].hints, p.fails, hintThresholds(def.id)) : null;
+    // (one 💡 only: in the title when it is "💡 Gợi ý nhỏ", in front of the clue under the kid's pity title)
+    const pity = hint ? (kidPity ? { title: kidPity.title, line: `💡 ${hint}`, hint: true } : { title: u.hintTitle, line: hint, hint: true }) : kidPity;
+    const pityShown = !!kidPity;
     if (this.mode === 'normal') this.progress.recordPainful(def.id, excuseId(excuse), painScore(excuse, closeness, p.near));
     if (this.mode !== 'hook') this.daily.recordExcuse(this.dayKey(), excuseId(excuse), painScore(excuse, closeness, p.near));
     if (this.mode === 'normal' || this.mode === 'challenge') {

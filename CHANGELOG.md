@@ -4,6 +4,11 @@ Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người 
 
 ## Chưa phát hành
 
+### 💡 Gợi ý khi thua nhiều (trước đây chưa từng hiện!)
+- **Mỗi màn có 3 câu gợi ý, nhưng trước đây game chưa bao giờ đưa chúng lên màn hình.** Giờ chúng hiện trên thẻ thua, ngay dưới câu bào chữa: từ lần thua thứ 3 / 6 / 10, mơ hồ dần tới rõ.
+- **Boss** (38, 39, 40, 51, 52) mở gợi ý sớm hơn, ở lần thua 2 / 4 / 7, vì mỗi lượt boss dài gấp đôi.
+- Rút gọn các câu gợi ý dài nhất để đọc lướt kịp trên điện thoại.
+
 ### 🔊 Âm thanh
 - **Hết cảnh hai đoạn nhạc thắng vang chồng lên nhau** ở 12 màn (26, 27, 35, 38–42, 44, 45, 47, 56). Màn nào có nhạc qua màn riêng thì game chỉ rung, không phát thêm; màn 56 giờ là tiếng khán đài vỗ tay.
 

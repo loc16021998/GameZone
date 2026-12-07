@@ -102,9 +102,9 @@ export default defineLevel<S, typeof TUNE>({
       title: 'BOSS: Ảo Thuật Gia Lắm Chiêu',
       instruction: '3 pha, mỗi pha một tín hiệu thật. Đừng tin những gì ông ấy hô!',
       hints: [
-        'Ảo thuật gia hô càng to thì càng đáng ngờ. Mỗi pha có một dấu hiệu nhỏ không bao giờ nói dối.',
-        'Ngôi sao thật nằm TRONG góc lá bài, không bay lơ lửng. Thỏ chưa ló tai thì chưa "TA-DA" thật đâu.',
-        'Pha 3: nghe trống thì sai, nhìn VÒNG TRÒN khép lại mới đúng. Cúp hiện ra trước khi xong là cúp giả.',
+        'Ông ấy hô càng to càng đáng ngờ. Mỗi pha có một dấu hiệu nhỏ không bao giờ nói dối.',
+        'Ngôi sao thật nằm TRONG góc lá, không bay lơ lửng. Thỏ chưa ló tai thì chưa "TA-DA" thật.',
+        'Pha 3: đừng nghe trống, nhìn VÒNG TRÒN khép lại. Cúp hiện ra khi chưa xong là cúp giả.',
       ],
       phases: ['Lá Bài Thật', 'Mũ Phép', 'Hộp Bí Mật'],
       rules: ['Lá thật có ⭐ nhỏ ở GÓC lá bài', 'Chỉ thả tay khi THỎ 🐰 ló ra', 'Bấm khi VÒNG khép, kệ tiếng trống'],

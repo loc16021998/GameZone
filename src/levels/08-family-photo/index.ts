@@ -62,7 +62,7 @@ export default defineLevel<S, typeof TUNE>({
       hints: [
         'Mỗi người chớp mắt theo nhịp riêng. Chờ khoảnh khắc ai cũng mở mắt.',
         'Thấy hàng xóm cầm máy ảnh ở cửa sổ thì ĐỪNG chụp: sắp có đèn flash.',
-        'Khi pin yếu, máy chụp trễ gần nửa giây: bấm SỚM hơn, ngay sau khi người chớp nhanh nhất vừa mở mắt.',
+        'Pin yếu thì máy chụp trễ nửa giây: bấm SỚM, ngay khi người chớp nhanh nhất vừa mở mắt.',
       ],
       smile: 'Cười lên nào!',
       battery: '🪫 Pin yếu! Chụp bị TRỄ',

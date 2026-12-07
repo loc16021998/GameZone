@@ -14,7 +14,7 @@ export interface ExcuseInfo {
   title: string;
   excuse: string;
   /** the kid's pity line (null below pity level 1) */
-  pity: { title: string; line: string } | null;
+  pity: { title: string; line: string; hint?: boolean } | null;
   /** "Attempt #4 · 2 near misses" */
   streakLine: string;
   /** "So close!" retry hook: a sarcastic line + how far you got (0..1). null = normal retry. */
@@ -65,10 +65,12 @@ export class ExcuseOverlay {
       el('h2', '', info.title),
       face.el,
       tree(el('blockquote'), el('p', '', `“${info.excuse}”`)),
+      // the hint / the kid's pity right under the excuse: on a short phone the card scrolls, and a hint below the
+      // ratings + summary was cut off (only its title showed)
+      info.pity ? tree(el('div', info.pity.hint ? 'pity hinted' : 'pity'), el('b', '', info.pity.title), el('span', '', info.pity.line)) : null,
       tree(el('div', 'chips'), ratingChip('silly', info.silliness, true), ratingChip('frust', info.frustration, true)),
       info.dexBadge ? el('div', 'dex-new', info.dexBadge) : null,
       info.summary ? summaryBlock(info.summary) : null,
-      info.pity ? tree(el('div', 'pity'), el('b', '', info.pity.title), el('span', '', info.pity.line)) : null,
       // with a summary the title / attempt # live in it: the meta line keeps the mode's counter only
       el('div', 'meta', (info.summary ? [info.failLine] : [info.failLine, info.streakLine, info.badge]).filter(Boolean).join(' · ')),
     );

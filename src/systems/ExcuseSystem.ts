@@ -1,5 +1,5 @@
 import type { Excuse } from '../data/excuses';
-import { RECENT, selectExcuse, tierFor, type LevelHint } from './ExcuseSelector';
+import { MULTI_PHASE_BOSS_LEVELS, RECENT, selectExcuse, tierFor, type LevelHint } from './ExcuseSelector';
 
 export { tierFor };
 
@@ -24,9 +24,14 @@ export class ExcuseSystem {
   }
 }
 
+/** Fails on a level before its 1st / 2nd / 3rd hint shows (on the fail card). */
+export const HINT_AT = [3, 6, 10] as const;
+/** The multi-phase bosses: an attempt lasts ~30 s (twice a normal level), so the same wait in TIME means fewer fails. */
+export const BOSS_HINT_AT = [2, 4, 7] as const;
+export const hintThresholds = (levelId: string): readonly number[] => (MULTI_PHASE_BOSS_LEVELS.has(levelId) ? BOSS_HINT_AT : HINT_AT);
+
 /** Progressive hints: nothing for the first fails, then vaguer → clearer. */
-export function hintFor(hints: string[], fails: number): string | null {
-  const thresholds = [3, 6, 10];
+export function hintFor(hints: string[], fails: number, thresholds: readonly number[] = HINT_AT): string | null {
   let idx = -1;
   thresholds.forEach((t, i) => {
     if (fails >= t) idx = i;

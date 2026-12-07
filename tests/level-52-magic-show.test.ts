@@ -11,7 +11,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { isBankExcuse } from '../src/data/excuseBank';
 import { LevelRegistry, levelRegistry } from '../src/levels/LevelRegistry';
 import { BALANCE } from '../src/levels/balance';
-import { hintFor } from '../src/systems/ExcuseSystem';
+import { hintFor, hintThresholds } from '../src/systems/ExcuseSystem';
 import { fitsLoss, isMultiPhaseBoss, priorityContexts } from '../src/systems/ExcuseSelector';
 import { FOOLED_TAG } from '../src/systems/HallOfFame';
 import { NEAR_HOOK_AT } from '../src/systems/NearMiss';
@@ -108,10 +108,12 @@ describe('registry: the boss closing 46–51', () => {
     expect(priorityContexts('magic.p3.offbeat', true, LVL)).toEqual(['near_miss', 'multi_phase_boss', 'timing_rhythm']);
     expect(TWIST_LEVELS).toContain(ID); // clearing it counts for "Kẻ Phản Kháng Quy Luật"
   });
-  it('hints follow the fail count: none before 3, then vague → clearer at 3 / 6 / 10, never the full solution at once', () => {
+  it('hints follow the fail count, earlier on a boss (an attempt is ~30 s): none before 2, then vague → clearer at 2 / 4 / 7', () => {
+    const at = hintThresholds(ID);
+    expect(at).toEqual([2, 4, 7]);
     for (const l of ['vi', 'en'] as const) {
       const h = def().strings[l].hints;
-      expect([hintFor(h, 0), hintFor(h, 2), hintFor(h, 3), hintFor(h, 6), hintFor(h, 10), hintFor(h, 50)]).toEqual([null, null, h[0], h[1], h[2], h[2]]);
+      expect([0, 1, 2, 4, 7, 50].map((f) => hintFor(h, f, at))).toEqual([null, null, h[0], h[1], h[2], h[2]]);
     }
     const [h1, h2, h3] = def().strings.vi.hints;
     expect(h1).not.toMatch(/⭐|thỏ|vòng/i); // the 1st one only points at "a small sign"

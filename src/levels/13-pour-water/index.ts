@@ -51,7 +51,7 @@ export default defineLevel<S, typeof TUNE>({
       hints: [
         'Nước trong vòi vẫn chảy thêm một chút sau khi thả tay.',
         'Thả tay trước vạch. Soda có bọt: chờ bọt xẹp rồi rót thêm.',
-        'Nước lọc: thả khi còn cách vạch dưới một đoạn. Soda: rót tới khi bọt chạm vạch, chờ xẹp, rót thêm từng chút.',
+        'Nước lọc: thả trước vạch một đoạn. Soda: rót tới khi bọt chạm vạch, chờ xẹp, rót thêm chút.',
       ],
       water: '💧 Nước lọc',
       soda: '🥤 Soda',
