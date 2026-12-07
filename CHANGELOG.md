@@ -2,13 +2,21 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
-## Chưa phát hành
+## [1.4.0] - 2026-12-07 · "Bốn cách mới để mất bình tĩnh"
 
-### 🆕 4 màn mới (57–60)
+### 🆕 4 màn mới (57–60), giờ có tổng cộng 60 màn
 - **💌 Đang Soạn Tin….** Crush đang soạn, ba chấm tắt như đã xong… rồi lại hiện tiếp. Chỉ gửi khi tin nhắn đã tới.
 - **💵 Cô Ơi Thối Thiếu.** Cô bán hàng cười tươi "Đủ rồi nha!" lúc còn thiếu đúng 5k. Nhìn máy tính tiền, đừng nhìn nụ cười.
 - **🌧️ Né Vũng Nước Mưa.** Lá khô thì cứ chạy qua, nhưng đống lá có vòng gợn nước là vũng nước bị che.
 - **🎫 Bốc Số Chờ Gọi.** Quầy B gọi đúng số của bạn trước, cũng ting-tong y hệt. Vé của bạn là quầy A.
+
+### 🛠️ Nhẹ hơn một chút
+- **Cài game nhẹ hơn ~115 KB:** game không còn tải sẵn ảnh xem trước link (ảnh chỉ dành cho Facebook / Zalo), nên bộ nhớ chơi offline giảm từ 789 xuống 675 KB.
+- **Ảnh xem trước khi chia sẻ link** giờ ghi đúng "60 màn".
+
+### Kỹ thuật
+- Màn mới: `src/levels/57-typing-dots`, `58-short-change`, `59-puddle-dodge`, `60-queue-number`. Họ tag bào chữa mới: `typing`, `change`, `puddle`, `ticket`. Tag "bị lừa": `typing.fake`, `change.fake`, `puddle.hidden`, `ticket.wrongdesk`.
+- `vite.config.ts`: `og-image.png` nằm trong `globIgnores` của service worker. `tests/share-meta.test.ts` kiểm số màn trên ảnh xem trước khớp với game.
 
 ## [1.3.0] - 2026-12-07 · "Thử thách ngày biết nói chuyện"
 
