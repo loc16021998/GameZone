@@ -1,5 +1,8 @@
 # Publishes the game on GitHub Pages (https://loc16021998.github.io/GameZone/) on every push to main.
-# One-time setup in the repo: Settings → Pages → Source: "GitHub Actions".
+# How: build + test, then push the built site (dist/) to the `gh-pages` branch. That branch only ever holds the
+# latest build (it is overwritten on each deploy, never edited by hand).
+# One-time setup in the repo: Settings → Pages → Build and deployment → Source: "Deploy from a branch",
+# Branch: gh-pages, folder: / (root).
 # The build only ships if typecheck + the whole test suite pass.
 name: Deploy to GitHub Pages
 
@@ -9,9 +12,7 @@ on:
   workflow_dispatch: # "Run workflow" button in the Actions tab
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write # push the gh-pages branch
 
 # one deploy at a time; a newer push cancels a deploy still waiting
 concurrency:
@@ -19,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,17 +36,16 @@ jobs:
         env:
           # absolute address for the link previews (og:url / og:image): the Pages address of this repo
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish dist/ to the gh-pages branch
+        working-directory: dist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          touch .nojekyll # serve the files as they are (no Jekyll processing)
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          echo "Published ${GITHUB_SHA::7} to gh-pages"
