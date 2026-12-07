@@ -38,7 +38,7 @@ const notNear = (o: { near: boolean }) => !o.near;
 beforeEach(() => setMultiTouch(5));
 
 describe('the extra pack as a whole', () => {
-  it('the levels after the grand finale (41–60), 14–30 s each, 3 hints each', () => {
+  it('the levels after the grand finale (41–64), 14–30 s each, 3 hints each', () => {
     expect(levelRegistry.ids().slice(40)).toEqual([...EXTRA]);
     for (const id of EXTRA) {
       const d = levelRegistry.list().find((x) => x.id === id)!;

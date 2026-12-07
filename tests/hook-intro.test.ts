@@ -72,7 +72,7 @@ describe('warm-up definition', () => {
     expect(hookLevel.timeLimit).toBe(8);
     expect(levelRegistry.ids()).not.toContain(HOOK_ID);
     expect(levelRegistry.ids()[0]).toBe('01-shy-button');
-    expect(levelRegistry.ids()).toHaveLength(60);
+    expect(levelRegistry.ids()).toHaveLength(64);
   });
   it.each([600, 640, 700, 740, 800])('H=%i: every button spot is on screen, below the HUD, clear of the decoy', (H) => {
     const W = 360;

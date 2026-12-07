@@ -37,7 +37,7 @@ beforeEach(() => setMultiTouch(5));
 describe('levels 57–60 as a whole', () => {
   it('registered right after 56 (play positions 57–60), 16–20 s, a mechanic each, 3 hints at 3 / 6 / 10 fails', () => {
     expect(levelRegistry.ids().slice(55, 60)).toEqual(['56-stoppage-shot', ...NEW]);
-    expect(EXTRA.slice(-4)).toEqual([...NEW]);
+    expect(EXTRA.slice(EXTRA.indexOf('57-typing-dots'), EXTRA.indexOf('57-typing-dots') + 4)).toEqual([...NEW]);
     expect(NEW.map((id) => def(id).mechanic)).toEqual(['patience', 'rules', 'timing', 'misdirection']);
     for (const id of NEW) {
       expect(levelRegistry.indexOf(id) + 1).toBe(Number(id.slice(0, 2)));

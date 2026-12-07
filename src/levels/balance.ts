@@ -690,6 +690,43 @@ export const BALANCE: Record<string, LevelBalance> = {
       en: ['Every bank has two desks that chime the same.', 'Blue ticket, blue desk A.', 'The orange desk calls your number first. Wait for blue.'],
     },
   },
+  // ================================================================== content update (61–64)
+  '61-zipper-snag': {
+    timeLimit: 16,
+    tune: { CALM_V: 170, SNAG_W: 34 },
+    mercy: { CALM_V: 0.2 },
+    pity: {
+      vi: ['Cái khóa này đi học còn chậm hơn bạn.', 'Tới chỗ sợi chỉ thì kéo như rùa bò.', 'Nhìn thanh tốc độ: còn xanh là an toàn.'],
+      en: ['This zipper is even later for school than you.', 'At the thread, pull like a snail.', 'Watch the speed bar: green is safe.'],
+    },
+  },
+  '62-route-home': {
+    timeLimit: 20,
+    tune: { STEPS: 4, SHOW_T: 3.0, SIGN_AT: 2, WALK_T: 0.45 },
+    mercy: { SHOW_T: 0.25 },
+    pity: {
+      vi: ['Mẹ nhắn đường còn kỹ hơn bản đồ.', 'Đọc to lời mẹ dặn trong đầu một lần.', 'Biển "Đường tắt" chưa bao giờ dẫn về nhà.'],
+      en: ['Mom texts better directions than any map.', 'Say Mom\'s route out loud in your head once.', 'The "Shortcut" sign has never led anyone home.'],
+    },
+  },
+  '63-noodle-timer': {
+    timeLimit: 16,
+    tune: { MIN_PER_S: 0.5, START_T: 0.6, FAKE_AT: 2.0, FAKE_T: 1.0, OPEN_FROM: 3.0, OPEN_TO: 3.667, MUSHY_AT: 4.0, NEAR_EARLY: 2.75 },
+    mercy: { OPEN_TO: 0.05, MIN_PER_S: -0.1 },
+    pity: {
+      vi: ['Bụng réo còn to hơn ấm nước.', 'Ấm kêu là nước sôi, chưa phải mì chín.', 'Đợi số 3:00 xanh trên nắp rồi hẵng mở.'],
+      en: ['Your stomach is louder than the kettle.', 'A whistling kettle means boiling water, not noodles.', 'Wait for the green 3:00 on the lid.'],
+    },
+  },
+  '64-snack-swipe': {
+    timeLimit: 20,
+    tune: { CARDS: 6, DISGUISE_AT: 4, SWIPE_PX: 70, NEXT_T: 0.35 },
+    mercy: { SWIPE_PX: -0.15 },
+    pity: {
+      vi: ['Mẹ đọc nhãn còn nhanh hơn bạn đọc tên.', 'Nhãn tròn xanh là được, đỏ là không.', 'Tên có chữ "rau" mà nhãn đỏ thì vẫn là kẹo.'],
+      en: ['Mom reads labels faster than you read names.', 'Green sticker yes, red sticker no.', 'A veggie name with a red sticker is still candy.'],
+    },
+  },
 };
 
 /** Apply mercy for a pity level: value × (1 + mercy × pity), never below 5 % of the base. */

@@ -2,6 +2,14 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
+## Chưa phát hành
+
+### 🆕 4 màn mới (61–64), giờ có tổng cộng 64 màn
+- **🎒 Kéo Khóa Cặp.** Vuốt ngang ở đâu cũng được: khóa kéo trơn tru, trừ một chỗ có sợi chỉ thò ra. Qua đó phải nhích như rùa.
+- **🗺️ Nhớ Đường Về Nhà.** Mẹ nhắn đường đúng một lần. Biển "Đường tắt" ở ngã ba thì nhiệt tình chỉ đường… ra chợ.
+- **🍜 Mì Ăn Liền Ba Phút.** Ấm nước kêu TUÝT, em trai hô "Chín rồi!" lúc mới 2:00. Đồng hồ trên nắp mới là thật.
+- **🍭 Mẹ Duyệt Đồ Ăn Vặt.** Vuốt trái bỏ, vuốt phải giữ. "Bánh Rau Xanh" nghe bổ lắm, nhưng nhãn đỏ là kẹo.
+
 ## [1.4.0] - 2026-12-07 · "Bốn cách mới để mất bình tĩnh"
 
 ### 🆕 4 màn mới (57–60), giờ có tổng cộng 60 màn
