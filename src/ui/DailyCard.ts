@@ -24,6 +24,8 @@ export interface DailyCardInfo {
   badge: number;
   /** today's most painful excuse, in the player's language */
   worstExcuse: string | null;
+  /** the welcome line for the streak day the player is on (systems/DailyChallengeLines) */
+  line?: string | null;
   onPlay(): void;
   /** quick share of today's unluck summary (null = no share button) */
   onShare: (() => void) | null;
@@ -65,6 +67,7 @@ export class DailyCard {
         el('div', 'card'),
         el('div', 'kicker', `${u.dailyToday} · ${dateLabel}`),
         el('h2', '', def.strings[getLang()].title),
+        info.line ? el('p', 'dc-hello', info.line) : null,
         tree(el('div', 'dc-rule'), el('b', '', u.mutatorNames[plan.mutator]), el('span', '', u.mutatorDesc[plan.mutator])),
         el('p', 'dc-nomercy', `${u.noMercy} · ${plan.code}`),
         tree(
@@ -79,7 +82,7 @@ export class DailyCard {
         st.broken ? el('small', 'dc-broken', fmt(u.dailyBroken, { n: st.missedDays })) : null,
         !st.broken && !st.cleared && st.alive ? el('small', 'dc-goal', fmt(u.dailyKeep, { n: st.streak + 1 })) : null,
         info.badge >= 0 ? el('div', 'dex-new', u.dailyBadges[info.badge]) : null,
-        nextBadge ? el('small', 'dc-goal', `→ ${u.dailyBadges[BADGE_AT.indexOf(nextBadge as (typeof BADGE_AT)[number])]} (${nextBadge})`) : null,
+        nextBadge ? el('small', 'dc-goal dc-next-badge', `→ ${u.dailyBadges[BADGE_AT.indexOf(nextBadge as (typeof BADGE_AT)[number])]} (${nextBadge})`) : null,
         // ---- "Độ nhọ hôm nay"
         tree(
           el('div', `du-box r${rank}`),

@@ -906,6 +906,11 @@ button { touch-action: manipulation; }
 /* daily card */
 .daily-card { z-index: 16; }
 .daily-card .card h2 { font-size: 24px; margin: 6px 0 4px; }
+/* the welcome line (by streak day): clamped so the card never scrolls and PLAY stays on screen */
+.dc-hello { margin: 2px 0 4px; font-size: 14px; font-weight: 700; line-height: 1.3; font-style: italic; opacity: 0.85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* short phones (most phones: virtual height < 690): the whole joke in up to 3 small lines; the "next badge" hint makes room */
+#stage[data-short] .dc-hello { font-size: 12.5px; line-height: 1.25; -webkit-line-clamp: 3; }
+#stage[data-short] .dc-next-badge { display: none; }
 .dc-rule { margin: 6px 0; padding: 6px 10px; border-radius: 12px; background: #f4f0ff; border: 2px solid var(--purple); }
 .dc-rule b { display: block; font-size: 18px; }
 .dc-rule span { font-size: 13px; }

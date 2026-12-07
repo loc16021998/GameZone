@@ -2,6 +2,14 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
+## Chưa phát hành
+
+### 📅 Thử Thách Hôm Nay biết nói chuyện
+- **Mở thử thách:** một câu chào theo ngày của chuỗi (ngày 1 / 2–3 / 4–7 / 8+), ví dụ "Ngày thứ 4 của chuỗi 'báo' đều đặn—hôm nay nhớ nhìn kỹ trước khi bấm nhé!".
+- **Thua trong ngày:** một câu trêu kèm số lần đã "báo" hôm nay.
+- **Qua thử thách:** một câu chúc mừng kèm chuỗi ngày.
+- Không lặp lại câu vừa nói; không bao giờ ra "Chuỗi 0 ngày" hay "sau 0 lần".
+
 ## [1.2.1] - 2026-12-07 · "Cuối cùng thì gợi ý cũng chịu lên tiếng"
 
 ### 💡 Gợi ý khi thua nhiều (trước đây chưa từng hiện!)

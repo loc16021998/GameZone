@@ -75,6 +75,7 @@ import { Install } from './Install';
 import { PlayMetrics } from '../systems/PlayMetrics';
 import { canSkipIntro, introSeconds } from './introTiming';
 import { decideWhatsNew, rememberIfNewPlayer, WhatsNewStore } from '../systems/WhatsNew';
+import { DailyChallengeLines, streakDay } from '../systems/DailyChallengeLines';
 
 /** Sub-phases inside the `playing` state. */
 type Phase = 'intro' | 'live' | 'ending';
@@ -168,6 +169,8 @@ export class Game {
   private welcomed = false;
   private welcomeStore = new WelcomeStore();
   private whatsNew = new WhatsNewStore();
+  /** Daily Troll Challenge lines: welcome (by streak day), tease (a lost daily attempt), victory */
+  private dailyLines = new DailyChallengeLines({ lang: () => getLang() });
   /** on-device debug overlay (?debug or the switch in the hidden stats panel) */
   private debugOverlay: DebugOverlay | null = null;
   private pity = 0;
@@ -920,7 +923,9 @@ export class Game {
     // 2 extra blocks), the kid's pity title on top when there is one
     const hint = this.mode === 'normal' ? hintFor(def.strings[getLang()].hints, p.fails, hintThresholds(def.id)) : null;
     // (one 💡 only: in the title when it is "💡 Gợi ý nhỏ", in front of the clue under the kid's pity title)
-    const pity = hint ? (kidPity ? { title: kidPity.title, line: `💡 ${hint}`, hint: true } : { title: u.hintTitle, line: hint, hint: true }) : kidPity;
+    // the daily: no hint, no mercy, a teasing line in that box instead ({fails} = today's daily losses)
+    const dailyTease = this.mode === 'daily' ? { title: u.dailyToday, line: this.dailyLines.tease({ fails: p.fails, streak: this.daily.status(this.dayKey()).streak }) } : null;
+    const pity = hint ? (kidPity ? { title: kidPity.title, line: `💡 ${hint}`, hint: true } : { title: u.hintTitle, line: hint, hint: true }) : kidPity ?? dailyTease;
     const pityShown = !!kidPity;
     if (this.mode === 'normal') this.progress.recordPainful(def.id, excuseId(excuse), painScore(excuse, closeness, p.near));
     if (this.mode !== 'hook') this.daily.recordExcuse(this.dayKey(), excuseId(excuse), painScore(excuse, closeness, p.near));
@@ -1003,6 +1008,7 @@ export class Game {
           title: u.dailyWinTitle,
           stamp,
           lines: [
+            this.dailyLines.victory({ streak: st.streak, fails: st.bao }),
             fmt(u.dailyWinStreak, { n: st.streak }),
             fmt(u.dailyWinBao, { n: st.bao }),
             fmt(u.duRankLine, { r: u.unluckRanks[unluckRank(st.day)] }),
@@ -1578,6 +1584,7 @@ export class Game {
       status: st,
       badge: this.daily.badge(),
       worstExcuse: ex ? ex[getLang()] : null,
+      line: this.dailyLines.welcome(streakDay(st)),
       onPlay: () => this.fsm.go('playing', { index: plan.levelIndex, mode: 'daily' }),
       onShare: () => this.shareDay(plan.date),
     });

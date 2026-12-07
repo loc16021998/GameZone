@@ -13,7 +13,7 @@ import { isObj, SafeStorage } from '../core/SafeStorage';
 export type LineVars = Record<string, string | number | null | undefined>;
 
 /** numeric placeholders: always shown as whole numbers ≥ 0 */
-export const NUMERIC_VARS: ReadonlySet<string> = new Set(['fails', 'target', 'diff', 'mine', 'n']);
+export const NUMERIC_VARS: ReadonlySet<string> = new Set(['fails', 'target', 'diff', 'mine', 'n', 'streak']);
 
 const PH = /\{(\w+)\}/g;
 
