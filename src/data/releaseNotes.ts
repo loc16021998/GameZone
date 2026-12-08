@@ -14,6 +14,22 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.6.0',
+    date: '2026-12-08',
+    text: {
+      vi: [
+        '🆕 v1.6 · Đi đâu cũng bị lừa!',
+        '🚌 Xe 08 · 🔌 Ổ cắm · 📶 Wi-Fi · 📤 Nộp bài',
+        '🎮 68 màn · ✍️ Chữ rõ nét, dễ đọc hơn',
+      ],
+      en: [
+        '🆕 v1.6 · Tricked everywhere you go!',
+        '🚌 Bus 08 · 🔌 Socket · 📶 Wi-Fi · 📤 Deadline',
+        '🎮 68 levels · ✍️ Crisper, easier text',
+      ],
+    },
+  },
+  {
     version: '1.5.0',
     date: '2026-12-07',
     text: {

@@ -2,7 +2,7 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
-## Chưa phát hành
+## [1.6.0] - 2026-12-08 · "Đi đâu cũng bị lừa"
 
 ### 🆕 4 màn mới (65–68), giờ có tổng cộng 68 màn
 - **🚌 Vẫy Xe Buýt Số 08.** Vẫy khi xe 08 vào vùng xanh ở trạm. Xe 80 cùng màu cam tới trước và bóp còi inh ỏi.
@@ -14,10 +14,12 @@ Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người 
 - **Thống nhất cách bỏ dấu:** cả game dùng một kiểu dấu thanh (khóa, hòa, hủy, khỏe, xóa…) thay vì lẫn hai kiểu cũ và mới.
 - **Viền chữ sạch:** tiêu đề, banner "Suýt nữa!" và nút "Chơi lại" hết những vệt đường viền chạy xuyên qua giữa chữ.
 - **Dễ đọc hơn:** chữ hai dòng không còn chạm dấu vào nhau (Ở, Ữ, ạ, ụ…), tên màn trong danh sách thoáng hơn, chữ trên iPhone mịn hơn.
+- **Thông báo không che tiêu đề nữa:** lúc thua, "🎁 Mở khóa", "🏛️ Kỷ lục nhỏ mới" và băng "LÊN HẠNG" nằm gọn trong thẻ bào chữa, ngay dưới chữ "SUÝT!!!", thay vì đè lên nó.
 
 ### Kỹ thuật
 - Màn mới: `src/levels/65-bus-wave`, `66-dead-socket`, `67-cafe-wifi`, `68-upload-deadline`. Họ tag bào chữa mới: `bus`, `plug`, `wifi`, `upload`. Tag "bị lừa" (`bait_trap`): `bus.eighty`, `plug.dead`, `wifi.free`, `upload.fake`. Test: `tests/levels-65-68.test.ts`.
 - `tests/vi-spelling.test.ts`: kiểm mọi chuỗi tiếng Việt trong `src` (âm tiết hợp lệ, một kiểu bỏ dấu, Unicode NFC, khoảng trắng / dấu câu).
+- `ui/ReportCard.ts` `cardRewards()` + `ui/TitleBanner.ts`: khi thẻ bào chữa đang mở, phần thưởng và danh hiệu mới hiện trong thẻ (test: `tests/card-rewards.test.ts`).
 - `styles.css`: `paint-order: stroke fill` cho chữ có viền (font biến thiên Baloo 2), tăng `line-height` cho chữ tiếng Việt nhiều dòng, `-webkit-font-smoothing`.
 
 ## [1.5.0] - 2026-12-07 · "Ở nhà cũng không yên"
