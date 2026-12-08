@@ -32,6 +32,16 @@ export class TitleBanner {
     );
     n.setAttribute('role', 'status');
     n.setAttribute('aria-live', 'polite');
+    // the excuse card is open: the banner goes INSIDE it, under its title, and stays (it is cleared with the card).
+    // Floating at the top it covered the card's big "SUÝT!!!" title on short phones.
+    const card = this.layer.querySelector<HTMLElement>('.overlay:not(.hidden) > .card.fail');
+    const head = card?.querySelector(':scope > h2');
+    if (card && head) {
+      n.classList.add('inline');
+      head.after(n);
+      this.node = n;
+      return;
+    }
     n.style.animationDuration = `${ms}ms`;
     this.layer.appendChild(n);
     this.node = n;

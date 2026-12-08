@@ -39,11 +39,11 @@ export default defineLevel<S, typeof TUNE>({
     vi: {
       title: 'Quét Mã Thanh Toán Khi Mạng Chập Chờn',
       instruction: 'NHẤN GIỮ "Xác nhận" tới khi thanh toán xong!',
-      hints: ['Thả tay trước 90 % là làm lại từ đầu.', 'Đang dò sóng thì đừng bấm loạn.', 'Cái nút "Thử lại" nhấp nháy kia là cái nút huỷ giao dịch đội lốt.'],
+      hints: ['Thả tay trước 90 % là làm lại từ đầu.', 'Đang dò sóng thì đừng bấm loạn.', 'Cái nút "Thử lại" nhấp nháy kia là cái nút hủy giao dịch đội lốt.'],
       confirm: 'Xác nhận',
       signal: 'Đang dò sóng…',
       retry: '↻ Thử lại',
-      cancelled: 'GIAO DỊCH ĐÃ HUỶ',
+      cancelled: 'GIAO DỊCH ĐÃ HỦY',
       paid: 'Thanh toán thành công ✅',
       shop: 'Trà sữa — 35.000đ',
     },

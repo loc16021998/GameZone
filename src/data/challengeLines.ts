@@ -48,7 +48,7 @@ export const CHALLENGE_LINES: Record<Lang, LineBankGroups> = {
         'Ít hơn {diff} lần thua. Đủ để nói chuyện bằng nửa con mắt.',
         'Vượt mặt {who} tận {diff} lần thua. Bình tĩnh thế này cậu bé cũng phải nể.',
       ],
-      zero: ['Cả hai cùng một phát ăn ngay. Hoà… nhưng cậu tới sau nên vẫn ngầu hơn.'],
+      zero: ['Cả hai cùng một phát ăn ngay. Hòa… nhưng cậu tới sau nên vẫn ngầu hơn.'],
     },
     both_failed_tie: {
       main: [
@@ -56,7 +56,7 @@ export const CHALLENGE_LINES: Record<Lang, LineBankGroups> = {
         'Thua hơn bạn ấy {diff} lần. Coi như góp quỹ chung cho hội.',
         'Định gỡ gạc ai ngờ "báo" thêm {diff} lần. Gửi lại kèo cho đỡ ngượng nào.',
       ],
-      zero: ['Cùng một hội "Báo Thủ" cả thôi!', 'Hoà nhau {fails} lần thua. Đúng là tri kỷ.', 'Ngang cơ tuyệt đối: {fails} – {mine}. Hội Báo Thủ có thêm thành viên.'],
+      zero: ['Cùng một hội "Báo Thủ" cả thôi!', 'Hòa nhau {fails} lần thua. Đúng là tri kỷ.', 'Ngang cơ tuyệt đối: {fails} – {mine}. Hội Báo Thủ có thêm thành viên.'],
       out: ['Hết {target} lượt mà vẫn chưa qua. Cùng một hội "Báo Thủ" cả thôi!', '{target} lượt bay màu. Gỡ gạc tiếp hay gửi kèo cho người khác "báo" cùng?'],
     },
   },

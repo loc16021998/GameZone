@@ -363,7 +363,7 @@ export const BALANCE: Record<string, LevelBalance> = {
     tune: { BOB: 5, BUMP_AT1: 5.5, BUMP_AT2: 9.5, BUMP: 0.4, SLOP: 14 },
     mercy: { BOB: -0.25, SLOP: 0.2 },
     pity: {
-      vi: ['Bộ gõ đổi chữ đúng lúc ngón tay cậu chạm nút Gửi.', 'Chạm Gửi rồi trượt ra ngoài là huỷ được.', 'Chọn lại chữ đúng trên thanh gợi ý: chữ sẽ bị khoá.'],
+      vi: ['Bộ gõ đổi chữ đúng lúc ngón tay cậu chạm nút Gửi.', 'Chạm Gửi rồi trượt ra ngoài là hủy được.', 'Chọn lại chữ đúng trên thanh gợi ý: chữ sẽ bị khóa.'],
       en: ['Autocorrect strikes the moment your finger lands on Send.', 'Press Send and slide off to cancel.', 'Pick the right word in the suggestion bar: it gets locked.'],
     },
   },
@@ -454,7 +454,7 @@ export const BALANCE: Record<string, LevelBalance> = {
     tune: { HOLD: 3, STALL_AT: 0.9, STALL: 1.5, PANIC_TAPS: 2 },
     mercy: { STALL: -0.15, PANIC_TAPS: 0.34 },
     pity: {
-      vi: ['Mạng yếu thì người phải mạnh.', 'Đang dò sóng là lúc để thở, không phải để bấm.', 'Nút "Thử lại" kia thực chất là nút huỷ.'],
+      vi: ['Mạng yếu thì người phải mạnh.', 'Đang dò sóng là lúc để thở, không phải để bấm.', 'Nút "Thử lại" kia thực chất là nút hủy.'],
       en: ['When the signal is weak, you must be strong.', 'Searching for signal is a time to breathe, not to tap.', 'That "Retry" button is really a cancel button.'],
     },
   },
@@ -547,7 +547,7 @@ export const BALANCE: Record<string, LevelBalance> = {
     tune: { OPEN_AT: 3, GREEN_T: 0.75, FAKE_T: 0.65, SPEEDUP: 0.6, RUSH: 0.25 },
     mercy: { GREEN_T: 0.15, FAKE_T: -0.1 },
     pity: {
-      vi: ['Flash sale toàn hù doạ thôi.', 'Đỏ với vàng là tiếng hét của người bán, xanh mới là thật.', 'Đếm nhịp: xanh… giả… xanh! Chạm đúng lúc xanh.'],
+      vi: ['Flash sale toàn hù dọa thôi.', 'Đỏ với vàng là tiếng hét của người bán, xanh mới là thật.', 'Đếm nhịp: xanh… giả… xanh! Chạm đúng lúc xanh.'],
       en: ['Flash sales are all scare tactics.', 'Red and yellow are the seller shouting. Green is real.', 'Count the beat: green… fake… green! Tap on green.'],
     },
   },
@@ -725,6 +725,43 @@ export const BALANCE: Record<string, LevelBalance> = {
     pity: {
       vi: ['Mẹ đọc nhãn còn nhanh hơn bạn đọc tên.', 'Nhãn tròn xanh là được, đỏ là không.', 'Tên có chữ "rau" mà nhãn đỏ thì vẫn là kẹo.'],
       en: ['Mom reads labels faster than you read names.', 'Green sticker yes, red sticker no.', 'A veggie name with a red sticker is still candy.'],
+    },
+  },
+  // ================================================================== content update (65–68)
+  '65-bus-wave': {
+    timeLimit: 16,
+    tune: { SPEED: 140, GAP: 2.2, START_T: 0.8, ZONE: 100, NEAR: 60 },
+    mercy: { SPEED: -0.1, ZONE: 0.15 },
+    pity: {
+      vi: ['Xe buýt chưa bao giờ đợi ai, kể cả bạn.', 'Số trên đầu xe, không phải màu sơn.', 'Xe 80 bóp còi trước. Xe 08 tới sau, vào vùng xanh rồi hẵng vẫy.'],
+      en: ['Buses never wait for anyone, including you.', 'The number on the front, not the paint.', 'Bus 80 honks first. Bus 08 comes after: wave in the green.'],
+    },
+  },
+  '66-dead-socket': {
+    timeLimit: 16,
+    tune: { SNAP: 30, NEAR: 62, GRAB: 70 },
+    mercy: { SNAP: 0.2 },
+    pity: {
+      vi: ['Pin 1% vẫn còn kiên nhẫn hơn bạn.', 'Đèn nhỏ phía trên ổ cắm mới nói thật.', 'Nhãn "sạc nhanh" dán trên ổ đèn đỏ. Chọn ổ đèn xanh.'],
+      en: ['Your 1% battery is more patient than you.', 'The little light above each socket tells the truth.', 'The "fast charge" sticker is on the red one. Pick green.'],
+    },
+  },
+  '67-cafe-wifi': {
+    timeLimit: 16,
+    tune: { START_T: 1.0, SHUFFLE_T: 1.6, NEAR_T: 0.35 },
+    mercy: { SHUFFLE_T: 0.2 },
+    pity: {
+      vi: ['Wi-Fi miễn phí là thứ đắt nhất quán này.', 'Tên mạng phải giống hệt tấm biển, có cả ổ khóa.', 'Danh sách vừa nhảy xong thì chạm ngay, đừng đợi tới lúc nó sắp nhảy.'],
+      en: ['Free Wi-Fi is the most expensive thing here.', 'The exact name on the poster, with a lock.', 'Tap right after the list jumps, not just before.'],
+    },
+  },
+  '68-upload-deadline': {
+    timeLimit: 18,
+    tune: { START_T: 0.5, FILL_T: 2.5, FAKE_AT: 3.4, STALL_T: 3.0, LATE_T: 4.0, NEAR_T: 0.4 },
+    mercy: { LATE_T: 0.2, STALL_T: -0.15 },
+    pity: {
+      vi: ['Thầy chấm bài còn nhanh hơn mạng nhà bạn.', '99% vẫn chưa phải là xong.', 'Đợi thanh tải chuyển xanh có dấu ✓, sau đó vẫn còn 4 giây để nộp.'],
+      en: ['The teacher grades faster than your Wi-Fi uploads.', '99% is not done.', 'Wait for the green ✓. You still get 4 seconds after it.'],
     },
   },
 };

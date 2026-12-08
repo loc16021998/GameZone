@@ -110,7 +110,7 @@ describe('level select screen', () => {
     expect(txt(1, '.lvc-state')).toBe('▶ Chưa qua');
     expect(txt(1, '.fails')).toBe('💀 Thua: 7 lần');
     expect(txt(2, '.fails')).toBe('😇 Chưa thua pha nào');
-    expect(txt(3, '.lvc-state')).toBe('🔒 Khoá');
+    expect(txt(3, '.lvc-state')).toBe('🔒 Khóa');
     expect(txt(3, '.fails')).toBeNull(); // locked: no stats
     expect(cards[1].querySelector('.lvc-play')?.getAttribute('aria-label')).toContain('Thua: 7 lần');
     s.hide();
@@ -160,12 +160,12 @@ describe('level select screen', () => {
     s.show(levelCards(DEFS, view(), true), head({ testMode: true, unlockedAll: true }));
     const [unlock, stats] = layer.querySelectorAll('.ls-test button');
     later();
-    expect(unlock.textContent).toBe('🔒 Khoá lại');
+    expect(unlock.textContent).toBe('🔒 Khóa lại');
     press(unlock);
     press(stats);
     expect(h.toggleUnlockAll).toHaveBeenCalledTimes(1);
     expect(h.stats).toHaveBeenCalledTimes(2);
-    expect([...layer.querySelectorAll('.lvc-state')].map((e) => e.textContent)).not.toContain('🔒 Khoá');
+    expect([...layer.querySelectorAll('.lvc-state')].map((e) => e.textContent)).not.toContain('🔒 Khóa');
     s.hide();
   });
 });

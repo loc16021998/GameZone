@@ -48,15 +48,15 @@ export const matchesTag = (excuseTag: string, reasonTag: string) =>
  */
 const RULES: [RegExp, ExcuseContext[]][] = [
   // fell for a fake / decoy / trap button, or did it backwards
-  [/^(trick|misdirect|mixed\.fake|tug\.fake|hook\.(early|bait)|patience|door\.push|ad\.grow|elevator\.(81|close|wrong)|battery\.ok|photo\.flash|text\.(autocorrect|wrongpick)|final\.cancel|bell\.(fake|early)|pay\.cancel|alarm\.snooze|food\.(wrong|late)|queue\.yield|gauntlet\.p1\.wrongway|gauntlet\.p2\.(plus|agree)|gauntlet\.p4\.cancel|paradox\.quit|finale\.(yes|no|error)|wake\.snooze|lift\.bonk|order\.(panic|overpay)|wink\.bait|steady\.bait|think\.bait|guard\.p2\.bait|magic\.(p1\.label|p2\.fake|p3\.fakewin)|cart\.cancel|light\.fake|otp\.(spam|paste)|typing\.fake|change\.fake|puddle\.hidden|ticket\.wrongdesk|route\.sign|noodle\.fake|snack\.disguise)/, ['reverse_input']],
+  [/^(trick|misdirect|mixed\.fake|tug\.fake|hook\.(early|bait)|patience|door\.push|ad\.grow|elevator\.(81|close|wrong)|battery\.ok|photo\.flash|text\.(autocorrect|wrongpick)|final\.cancel|bell\.(fake|early)|pay\.cancel|alarm\.snooze|food\.(wrong|late)|queue\.yield|gauntlet\.p1\.wrongway|gauntlet\.p2\.(plus|agree)|gauntlet\.p4\.cancel|paradox\.quit|finale\.(yes|no|error)|wake\.snooze|lift\.bonk|order\.(panic|overpay)|wink\.bait|steady\.bait|think\.bait|guard\.p2\.bait|magic\.(p1\.label|p2\.fake|p3\.fakewin)|cart\.cancel|light\.fake|otp\.(spam|paste)|typing\.fake|change\.fake|puddle\.hidden|ticket\.wrongdesk|route\.sign|noodle\.fake|snack\.disguise|bus\.eighty|plug\.dead|wifi\.free|upload\.fake)/, ['reverse_input']],
   // out of time
   [/(^time\.out$|\.slow$|\.late$|\.dead$|^paradox\.stretch$|^queue\.out$)/, ['timeout_near_miss']],
   // balance, spills, physics, breaking things
-  [/^(physics|tea\.|toss|pour|jar|tug\.tear|lunch|nail\.ouch|blanket\.pop|draft\.rip|timing\.swat|final\.cup|sign\.smudge|steady\.spill|guard\.p3\.bonk|kick\.over|puddle\.splash|zip\.snag)/, ['physics_fail']],
+  [/^(physics|tea\.|toss|pour|jar|tug\.tear|lunch|nail\.ouch|blanket\.pop|draft\.rip|timing\.swat|final\.cup|sign\.smudge|steady\.spill|guard\.p3\.bonk|kick\.over|puddle\.splash|zip\.snag|plug\.miss)/, ['physics_fail']],
   // caught red-handed, exposed, too hasty
   [/^(timing\.(caught|final)|boss\.|hand\.called|draft\.seen|gauntlet\.p3|env\.loud|mixed\.hold|line\.(bump|cut)|light\.red)/, ['caught_sneak']],
   // lost the rules, sleepy, the group changed its mind, flaky network
-  [/^(rules|sheep|flag|food|pay|alarm|timing\.blink|photo\.blink|mixed\.slow|text\.slow|hand\.slow|bell\.late|blanket\.slow|queue|wink\.wrong|count\.early|guard\.p1\.wrong|magic\.p3\.offbeat)/, ['confused_rule']],
+  [/^(rules|sheep|flag|food|pay|alarm|timing\.blink|photo\.blink|mixed\.slow|text\.slow|hand\.slow|bell\.late|blanket\.slow|queue|wink\.wrong|count\.early|guard\.p1\.wrong|magic\.p3\.offbeat|bus\.wrong|wifi\.(wrong|shuffle))/, ['confused_rule']],
 ];
 
 /** What the selector may know about the level (from its LevelDef): id + main mechanic. */

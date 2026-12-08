@@ -48,14 +48,14 @@ export default defineLevel<S, typeof TUNE>({
       title: 'Ký Tên Nhanh Tay',
       instruction: 'Giữ ● rồi kéo theo nét chấm tới ô ✗ để ký nhận!',
       hints: [
-        'Nhấc tay giữa chừng là chữ ký bị huỷ, phải ký lại từ ●.',
+        'Nhấc tay giữa chừng là chữ ký bị hủy, phải ký lại từ ●.',
         'Gần xong thì cái ô ✗ hay... dịch đi một chút. Cứ bám theo.',
         'Đi chậm mà chắc theo nét chấm, ký lệch ra ngoài là lem giấy.',
       ],
       slip: 'PHIẾU GIAO HÀNG',
       sign: 'Chữ ký người nhận',
       smudge: 'LEM GIẤY RỒI!',
-      voided: 'Chữ ký bị huỷ, ký lại!',
+      voided: 'Chữ ký bị hủy, ký lại!',
     },
     en: {
       title: 'Sign It Quick',

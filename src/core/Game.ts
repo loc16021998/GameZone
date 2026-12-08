@@ -70,7 +70,7 @@ import { browserTransitionEnv, TransitionController, type TransitionVariant } fr
 import { mountTouchDebug } from '../ui/TouchDebug';
 import { PerfOverlay } from '../ui/PerfOverlay';
 import { DevStats } from '../ui/DevStats';
-import { buildReportCard, toast } from '../ui/ReportCard';
+import { buildReportCard, cardRewards, toast } from '../ui/ReportCard';
 import { Install } from './Install';
 import { PlayMetrics } from '../systems/PlayMetrics';
 import { canSkipIntro, introSeconds } from './introTiming';
@@ -1356,7 +1356,8 @@ export class Game {
     const all = this.pendingRewards;
     this.pendingRewards = [];
     const list = all.length > 2 ? [all[0], fmt(ui().moreRewards, { n: all.length - 1 })] : all;
-    for (const m of list) toast(this.uiLayer, m, 2600);
+    // on the excuse card: chips inside the card (a toast at the top covered its title on short phones)
+    if (!cardRewards(this.uiLayer, list)) for (const m of list) toast(this.uiLayer, m, 2600);
   }
 
   private equip(it: Item) {

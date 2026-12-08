@@ -92,7 +92,7 @@ export const ITEMS: Item[] = [
   i('hat.balloon', 'hat', '🎈', 'Bóng bay ngược đời', 'Upside-down balloon', { stat: 'bonus', n: 1 }, { anchor: 'top' }),
   i('hat.trophy', 'hat', '🏆', 'Cúp Bình Tĩnh', 'The Trophy of Calm', { stat: 'finale', n: 1 }, { anchor: 'top' }),
   // ---- the kid's face on the excuse card
-  i('face.auto', 'face', '🎭', 'Tuỳ tâm trạng', 'Depends on the mood', null, { mood: null }),
+  i('face.auto', 'face', '🎭', 'Tùy tâm trạng', 'Depends on the mood', null, { mood: null }),
   i('face.smug', 'face', '😏', 'Khinh bỉ thường trực', 'Permanently smug', { stat: 'dex', n: 5 }, { mood: 'smug' }),
   i('face.cry', 'face', '😭', 'Mít ướt chuyên nghiệp', 'Professional crybaby', { stat: 'fails', n: 10 }, { mood: 'cry' }),
   i('face.dazed', 'face', '😵', 'Hồn lìa khỏi xác', 'Soul has left the body', { stat: 'lastSecond', n: 1 }, { mood: 'dazed' }),

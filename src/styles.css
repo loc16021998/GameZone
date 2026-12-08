@@ -28,6 +28,9 @@ html, body {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   color: var(--ink);
 }
 
@@ -143,7 +146,7 @@ button {
   text-align: center;
   font-weight: 800;
   font-size: 24px;
-  line-height: 1.15;
+  line-height: 1.3;
   background: #fff;
   border: 3px solid var(--ink);
   border-radius: 18px;
@@ -171,7 +174,8 @@ button {
   font-weight: 800;
   font-size: 56px;
   color: var(--red);
-  -webkit-text-stroke: 3px var(--ink);
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill; /* clean outline on a variable font (no inner contour lines) */
   text-shadow: 0 5px 0 var(--ink);
   pointer-events: none;
 }
@@ -194,10 +198,10 @@ button {
   box-shadow: 0 6px 0 var(--ink);
   font-weight: 800;
   font-size: 26px;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 .btn-primary:active, .btn-retry:active, .btn-secondary:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink); }
-.btn-retry { animation: pulse 0.9s ease-in-out infinite; background: var(--red); color: #fff; -webkit-text-stroke: 1px var(--ink); }
+.btn-retry { animation: pulse 0.9s ease-in-out infinite; background: var(--red); color: #fff; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
 .btn-retry.win { background: var(--teal); }
 @keyframes pulse { 50% { transform: scale(1.04); } }
 .btn-secondary {
@@ -234,10 +238,11 @@ button {
 .title h1 {
   margin: 0;
   font-size: 29px;
-  line-height: 1;
+  line-height: 1.15;
   white-space: nowrap;
   color: #fff;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
   text-shadow: 0 4px 0 var(--ink);
 }
 .tagline { margin: 6px 0 0; font-weight: 700; font-size: 16px; }
@@ -274,7 +279,7 @@ button {
 .lv.locked { opacity: 0.5; box-shadow: none; }
 .lv.locked .num { background: #ddd; }
 .lv .txt { display: flex; flex-direction: column; min-width: 0; }
-.lv b { font-size: 17px; line-height: 1.1; }
+.lv b { font-size: 17px; line-height: 1.25; }
 .lv small { font-size: 12px; opacity: 0.7; }
 
 /* ------------------------------------------------------------------ overlays: excuse + win */
@@ -567,7 +572,7 @@ button {
 .win-ribbon b { font-size: 22px; }
 .win-ribbon span { font-size: 13px; font-weight: 800; color: var(--yellow); }
 .card.report { padding: 10px 14px 12px; }
-.card.report h2 { font-size: 22px; color: var(--red); line-height: 1.05; margin-top: 4px; }
+.card.report h2 { font-size: 22px; color: var(--red); line-height: 1.2; margin-top: 4px; }
 .report-level { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 4px 0 8px; font-weight: 800; font-size: 15px; }
 .report-level em {
   font-style: normal;
@@ -704,8 +709,8 @@ button {
 }
 .lvc.cleared .num { background: var(--teal); color: #fff; }
 .lvc .mech { font-size: 15px; }
-.lvc-title { font-size: 14px; line-height: 1.1; min-height: 31px; }
-.lvc-stats { display: flex; gap: 8px; font-size: 13px; font-weight: 800; }
+.lvc-title { font-size: 14px; line-height: 1.25; min-height: 35px; }
+.lvc-stats { display: flex; gap: 8px; font-size: 12.5px; font-weight: 800; line-height: 1.25; }
 .lvc-stats .best { opacity: 0.6; font-weight: 700; }
 .lvc-lock { font-size: 12px; opacity: 0.8; }
 .lvc-star { position: absolute; top: 6px; right: 40px; color: var(--teal); font-weight: 800; }
@@ -1110,7 +1115,7 @@ button { touch-action: manipulation; }
   text-align: center;
 }
 .lk-item .em { font-size: 28px; line-height: 1.1; }
-.lk-item b { font-size: 12.5px; line-height: 1.15; }
+.lk-item b { font-size: 12.5px; line-height: 1.25; }
 .lk-item small { font-size: 10.5px; font-weight: 700; opacity: 0.7; line-height: 1.2; }
 .lk-item small.tag { opacity: 1; color: #fff; background: var(--teal); border-radius: 999px; padding: 0 7px; }
 .lk-item.on { background: #e6fbf7; border-color: var(--teal); box-shadow: 0 3px 0 var(--teal); }
@@ -1319,7 +1324,7 @@ button.pressing { scale: 0.94; filter: brightness(0.92); transition: none; }
   box-shadow: 0 5px 0 var(--ink);
   font-weight: 800;
   font-size: 14px;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 .btn-sum-share:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 .btn-sum-share.busy { opacity: 0.55; }
@@ -1503,3 +1508,22 @@ button.pressing { scale: 0.94; filter: brightness(0.92); transition: none; }
 .bottom-bar .btn-back { min-height: 52px; } /* the short-phone tier (#stage[data-short]) is set to 50 px above */
 /* the 📅 pill sits inside .select-summary, whose "span { color: yellow }" made its label yellow on yellow */
 .select-summary .ls-daily, .select-summary .ls-daily span { color: var(--ink); }
+
+/* rewards earned on this loss ("🎁 Mở khóa: …", "🏛️ Kỷ lục nhỏ mới: …"): small chips under the card's title, never
+   over it (as toasts at the top of the screen they covered "SUÝT!!!" on short phones) */
+.card-rewards { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 2px; }
+.card-reward {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.3;
+  animation: card-reward-in 0.35s ease-out both;
+}
+@keyframes card-reward-in { from { opacity: 0; transform: translateY(-6px) scale(0.9); } to { opacity: 1; transform: none; } }
+/* the "new title" banner while the excuse card is open: inside the card, under its title (ui/TitleBanner.ts) */
+.title-banner.inline { position: static; margin: 6px 0 2px; padding: 6px 10px; box-shadow: 0 3px 0 var(--ink); text-align: left; animation: card-reward-in 0.35s ease-out both; }
+.title-banner.inline .tb-ic { font-size: 24px; }
+.title-banner.inline .tb-line { font-size: 12.5px; }

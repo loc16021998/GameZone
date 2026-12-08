@@ -12,9 +12,9 @@ import { EXTRA, EXTRA_FAMILY, FAMILY, PACK, Sim, seedRandom } from './harness';
 const defs = () => levelRegistry.list();
 
 describe('LevelRegistry: the 23-level pack', () => {
-  it('registers all 23, contiguous and in order right after the original 17 (folders 18–40, the grand finale = level 40), then the levels after it (41–64)', () => {
+  it('registers all 23, contiguous and in order right after the original 17 (folders 18–40, the grand finale = level 40), then the levels after it (41–68)', () => {
     const ids = levelRegistry.ids();
-    expect(ids.length).toBe(64);
+    expect(ids.length).toBe(68);
     expect(PACK).toHaveLength(23);
     // the grand finale still closes the main journey (level 40); the extra pack comes after it
     expect(ids[39]).toBe('40-grand-finale');

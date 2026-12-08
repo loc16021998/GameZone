@@ -42,7 +42,7 @@ export default defineLevel<S, typeof TUNE>({
     vi: {
       title: 'Gửi Tin Nhắn Cho Crush Khi Đang Đi Bộ',
       instruction: 'Gửi "Chào cậu" cho crush. Đừng để bị quê!',
-      hints: ['Bộ gõ đổi chữ ĐÚNG lúc cậu chạm nút Gửi.', 'Chạm Gửi rồi trượt tay ra ngoài là huỷ được.', 'Chọn lại "cậu" trên thanh gợi ý: chữ sẽ được khoá, không đổi nữa.'],
+      hints: ['Bộ gõ đổi chữ ĐÚNG lúc cậu chạm nút Gửi.', 'Chạm Gửi rồi trượt tay ra ngoài là hủy được.', 'Chọn lại "cậu" trên thanh gợi ý: chữ sẽ được khóa, không đổi nữa.'],
       crush: '💕 Crush',
       hello: 'Chào',
       words: ['cậu', 'cháu', 'cụ'],

@@ -38,7 +38,7 @@ export default defineLevel<S, typeof TUNE>({
   timeLimit: 26,
   strings: {
     vi: {
-      title: 'Mở Khoá Điện Thoại Của Bố',
+      title: 'Mở Khóa Điện Thoại Của Bố',
       instruction: 'Nhập mã trên tờ giấy note',
       hints: [
         'Nhìn kỹ bàn phím sau mỗi lần bấm...',
@@ -49,7 +49,7 @@ export default defineLevel<S, typeof TUNE>({
       dad1: 'Nhập mã trên giấy cho bố nhé!',
       dad2: 'À quên! Bố đổi rồi: nhập NGƯỢC lại!',
       wrong: 'Sai!',
-      locked: '🔒 Bị khoá 30 giây!',
+      locked: '🔒 Bị khóa 30 giây!',
       shift: 'mỗi lần bấm: +1',
     },
     en: {

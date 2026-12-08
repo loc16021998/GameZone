@@ -55,7 +55,7 @@ export default defineLevel<S, typeof TUNE>({
       pricey: 'GIÁ +50% 💸',
       sale: 'FLASH SALE',
       ordered: 'Đặt hàng thành công! 📦',
-      cancelled: 'ĐƠN BỊ HUỶ',
+      cancelled: 'ĐƠN BỊ HỦY',
     },
     en: {
       title: 'Last-Second Checkout',

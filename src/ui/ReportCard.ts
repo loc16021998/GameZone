@@ -16,12 +16,32 @@ export function toast(layer: HTMLElement, msg: string, ms = 1800, cls = '') {
   const t = el('div', cls ? `toast ${cls}` : 'toast', msg);
   const stacked = layer.querySelectorAll('.toast').length;
   // a "new title" banner sits at the top: toasts line up BELOW it instead of hiding under it
-  const banner = layer.querySelector<HTMLElement>('.title-banner');
+  const banner = layer.querySelector<HTMLElement>(':scope > .title-banner');
   const base = banner ? Math.max(70, banner.offsetTop + banner.offsetHeight + 10) : 70;
   if (stacked || base !== 70) t.style.top = `${base + stacked * 44}px`;
   t.style.animationDuration = `${ms}ms`;
   layer.appendChild(t);
   setTimeout(() => t.remove(), ms);
+}
+
+/**
+ * Rewards ("🎁 Mở khóa: …", "🏛️ Kỷ lục nhỏ mới: …") while the fail (excuse) card is open: chips INSIDE the card, right
+ * under its heading. As toasts at the top of the screen they covered the card's big "SUÝT!!!" title on short phones.
+ * Returns false when no card is open (the caller then uses toasts).
+ */
+export function cardRewards(layer: HTMLElement, msgs: string[]): boolean {
+  const card = layer.querySelector<HTMLElement>('.overlay:not(.hidden) > .card.fail');
+  if (!card || !msgs.length) return !!card;
+  let box = card.querySelector<HTMLElement>(':scope > .card-rewards');
+  if (!box) {
+    box = el('div', 'card-rewards');
+    // under the title, after a "new title" banner placed there
+    const head = card.querySelector(':scope > .title-banner') ?? card.querySelector(':scope > h2');
+    if (head) head.after(box);
+    else card.prepend(box);
+  }
+  for (const m of msgs) box.appendChild(el('span', 'card-reward', m));
+  return true;
 }
 
 export function buildReportCard(r: LevelReport, toastLayer: HTMLElement): { el: HTMLElement; cleanup: () => void } {
