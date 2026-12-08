@@ -52,7 +52,7 @@ export const UI_VI = {
   // ExcuseDex
   dexButton: '📖 Sổ bào chữa',
   dexTitle: 'Sổ Bào Chữa',
-  dexProgress: '{n}/{total} câu · {p}%',
+  dexProgress: 'Đã sưu tầm {n}/{total} câu',
   dexNew: '📖 MỚI! Đã ghi vào sổ ({n}/{total})',
   dexLocked: '? ? ?',
   dexWhen: 'Gặp khi: {when}',
@@ -739,7 +739,7 @@ export const UI_EN: UiStrings = {
 
   dexButton: '📖 Excuse Book',
   dexTitle: 'Excuse Book',
-  dexProgress: '{n}/{total} excuses · {p}%',
+  dexProgress: 'Collected {n}/{total} excuses',
   dexNew: '📖 NEW! Added to your book ({n}/{total})',
   dexLocked: '? ? ?',
   dexWhen: 'Heard when: {when}',

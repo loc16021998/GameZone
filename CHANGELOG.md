@@ -2,6 +2,12 @@
 
 Ghi chú cho người chơi ở trên; phần "Kỹ thuật" dành cho người phát triển. Phiên bản theo dạng `MAJOR.MINOR.PATCH`. Số phiên bản lấy từ `package.json` và hiện ở cuối màn hình menu (`v1.2.0 · ngày giờ build`). Người chơi cũ thấy ghi chú ngắn một lần, ở đầu menu ("Có gì mới", lấy từ [src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 
+## Chưa phát hành
+
+### 🧹 Gọn gàng hơn
+- **Nút "Đóng"** trên thẻ Thử thách hôm nay và Nhập mã thách đấu giờ có khung viền rõ ràng, nền phía sau tối hơn. Trên máy màn hình thấp, chữ "Đóng" không còn nằm lẫn lên nút CHƠI mờ phía sau nữa.
+- **Sổ bào chữa:** bỏ con số phần trăm bị lặp hai lần ("0%" và "0/469 câu · 0%"), giờ ghi "Đã sưu tầm 0/469 câu".
+
 ## [1.6.0] - 2026-12-08 · "Đi đâu cũng bị lừa"
 
 ### 🆕 4 màn mới (65–68), giờ có tổng cộng 68 màn

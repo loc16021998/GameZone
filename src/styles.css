@@ -932,8 +932,10 @@ button { touch-action: manipulation; }
 .card.special .special-line { margin: 4px 0; font-size: 17px; font-weight: 700; line-height: 1.25; }
 .card.special .btn-share { margin-top: 8px; width: 100%; }
 /* the daily card sits on top of the busy menu: a darker backdrop keeps its buttons readable */
-.overlay.daily-card { background: rgba(43, 33, 64, 0.9); }
-.daily-card .btn-link { color: #fff; }
+.overlay.daily-card { background: rgba(43, 33, 64, 0.95); }
+/* "Đóng": a framed pill, so on a short phone it never reads as part of the dimmed menu button behind it */
+.daily-card .btn-link { color: #fff; min-width: 150px; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 999px; background: rgba(255, 255, 255, 0.12); opacity: 1; }
+.daily-card .btn-link:active { background: rgba(255, 255, 255, 0.25); }
 
 /* ================================================================== Phase 10: troll card, challenges, sharing */
 
