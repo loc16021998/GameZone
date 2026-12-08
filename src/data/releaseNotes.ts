@@ -14,6 +14,22 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.6.1',
+    date: '2026-12-08',
+    text: {
+      vi: [
+        '🛠️ v1.6.1 · Gọn gàng hơn một chút',
+        '🔘 Nút "Đóng" rõ ràng, không lẫn nút khác',
+        '📖 Sổ bào chữa gọn hơn, bớt số bị lặp',
+      ],
+      en: [
+        '🛠️ v1.6.1 · A little tidier',
+        '🔘 A clearer "Close" button on the cards',
+        '📖 A tidier excuse book, no doubled %',
+      ],
+    },
+  },
+  {
     version: '1.6.0',
     date: '2026-12-08',
     text: {

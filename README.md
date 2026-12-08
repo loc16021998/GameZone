@@ -9,7 +9,7 @@ Hai ngôn ngữ: Tiếng Việt / English (đổi ở menu).
 - Nếu đạt, bản build được đẩy lên nhánh `gh-pages`, và GitHub Pages (Settings → Pages: Deploy from a branch → `gh-pages` / root) tự đăng lại sau 1–2 phút.
 - Không sửa tay nhánh `gh-pages`: mỗi lần đăng sẽ ghi đè nhánh này.
 
-**Phiên bản hiện tại: 1.6.0** (68 màn), xem [CHANGELOG.md](CHANGELOG.md). Số phiên bản lấy từ `package.json` và hiện ở cuối menu. Người chơi cũ thấy toast "Có gì mới" một lần sau mỗi bản cập nhật ([src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
+**Phiên bản hiện tại: 1.6.1** (68 màn), xem [CHANGELOG.md](CHANGELOG.md). Số phiên bản lấy từ `package.json` và hiện ở cuối menu. Người chơi cũ thấy toast "Có gì mới" một lần sau mỗi bản cập nhật ([src/data/releaseNotes.ts](src/data/releaseNotes.ts)).
 Khi phát hành bản mới:
 1. Đổi `version` bằng `npm version X.Y.Z --no-git-tag-version` (cập nhật cả `package-lock.json`).
 2. Thêm một mục mới ở đầu `CHANGELOG.md` và đầu `RELEASE_NOTES`.
